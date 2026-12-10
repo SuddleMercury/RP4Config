@@ -11,6 +11,10 @@
 
 One self-contained `.exe`. Plug the printer in, open the app, and it finds the printer, talks to it in its native Fingerprint command language, and gives you a point-and-click interface for everything that normally takes a manual, a terminal session and a lot of guessing.
 
+<p align="center">
+  <img src="screenshots/02-wifi-setup.png" alt="RP4 Configurator Wi-Fi setup page" width="900">
+</p>
+
 > [!WARNING]
 > **Tested, but not yet proven in production.** RP4 Configurator has been tested against a real Honeywell RP4f (203 dpi) over USB, but it has **not** been run in a production environment or across a fleet. Test it on a spare or non-critical printer first, and save a settings dump before changing anything.
 
@@ -43,6 +47,47 @@ RP4 Configurator talks to the printer directly over the USB printer-class interf
 | Masked Wi‑Fi password | Reads the password the printer's Wi‑Fi system is actually using (where the `itadmin` account can read it) and saves complete **Wi‑Fi profiles** to a file, so the next printer takes one click. |
 | Battery guesswork | Reads the smart-battery gauge and gives a **safety rating and a replace/retire verdict** against published thresholds (sources below). |
 | Fragile channel | Allows only **one running copy** (closes leftover background copies) and runs every printer-side shell command under a **10-second kill watchdog**. |
+
+---
+
+## Screenshots
+
+> Captured from the real app (v1.5.0) running on Windows 11. These were taken with **no printer attached**, so the printer panels are empty and Force connect is shown waiting for one. With an RP4f plugged in, the same panels fill with live data.
+
+### Live status
+The dashboard: live Wi‑Fi link, the saved Wi‑Fi profile, printer identity, battery, and every Wi‑Fi setting the printer reports. One click prints a configuration label or restarts the printer.
+
+![Live status](screenshots/01-live-status.png)
+
+### Force connect
+When the printer won't answer (asleep, replugged, stuck in an emulation), **Force connect** keeps trying every route for up to 2 minutes and explains each step in plain English.
+
+![Force connect running](screenshots/05-force-connect.png)
+
+### Wi‑Fi setup
+Join the printer to a network over USB: admin login, network picker (**Find networks**), band, power mode, security and password, plus **Save / Load profile** for setting up a fleet.
+
+![Wi-Fi setup](screenshots/02-wifi-setup.png)
+
+### IP address
+DHCP or static. Mask and gateway are filled in from the PC's own networks (shown top right), and **Check if free** pings and ARPs the address before you assign it.
+
+![IP address](screenshots/03-ip-address.png)
+
+### Diagnostics
+**Run diagnostics** runs the full check list in about 15–20 seconds. Change the printer's command mode, and use one-click quick fixes: calibrate media, set the clock, restart, reconnect USB, switch to Autosense, reset Wi‑Fi.
+
+![Diagnostics](screenshots/04-diagnostics.png)
+
+### Command console
+Send raw Fingerprint commands and see the reply, with one-click presets for firmware, battery, settings dumps, `itadmin` login and health.
+
+![Command console](screenshots/06-command-console.png)
+
+### Activity log
+Every action and printer reply, timestamped and saved to `%LOCALAPPDATA%\RP4Config\rp4config.log` with passwords masked.
+
+![Activity log](screenshots/07-activity-log.png)
 
 ---
 
@@ -178,6 +223,7 @@ go build -trimpath -ldflags "-s -w -H windowsgui" -o RP4Configurator.exe .
 RP4Config/
 ├── RP4Configurator.exe        Built Windows binary
 ├── LICENSE                    MIT License
+├── screenshots/               UI screenshots used in this README
 ├── source/
 │   ├── main.go                Window, WebView2 host, RPC bridge
 │   ├── app.go                 Connection state and every UI operation

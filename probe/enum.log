@@ -1,0 +1,113 @@
+RP4 probe  2026-10-21T15:06:40-04:00
+==== Present USB / USBPRINT / Ports devices ====
+- USB\VID_8087&PID_0033\5&1423ACB5&0&10
+    desc="Intel(R) Wireless Bluetooth(R)" friendly="" mfg="Intel Corporation"
+    class="Bluetooth" service="BTHUSB" driver="{e0cbf06c-cd8b-4647-bb8a-263b43f0f974}\\0000"
+    hwids="USB\\VID_8087&PID_0033&REV_0000 ; USB\\VID_8087&PID_0033"
+    compat="USB\\COMPAT_VID_8087&Class_E0&SubClass_01&Prot_01 ; USB\\COMPAT_VID_8087&Class_E0&SubClass_01 ; USB\\COMPAT_VID_8087&Class_E0 ; USB\\Class_E0&SubClass_01&Prot_01 ; USB\\Class_E0&SubClass_01 ; USB\\Class_E0"
+    location="Port_#0010.Hub_#0002"
+- USB\VID_0C2E&PID_FE32&MI_02\6&3AF21B86&0&0002
+    desc="USB Printing Support" friendly="Honeywell  RP4f-203" mfg="Microsoft"
+    class="USB" service="usbprint" driver="{36fc9e60-c465-11cf-8056-444553540000}\\0010"
+    hwids="USB\\VID_0C2E&PID_FE32&REV_0510&MI_02 ; USB\\VID_0C2E&PID_FE32&MI_02"
+    compat="USB\\COMPAT_VID_0c2e&Class_07&SubClass_01&Prot_02 ; USB\\COMPAT_VID_0c2e&Class_07&SubClass_01 ; USB\\COMPAT_VID_0c2e&Class_07 ; USB\\Class_07&SubClass_01&Prot_02 ; USB\\Class_07&SubClass_01 ; USB\\Class_07"
+    location="0000.0014.0000.002.000.000.000.000.000"
+- USB\VID_3277&PID_0051&MI_02\6&204645B8&0&0002
+    desc="USB Video Device" friendly="USB2.0 IR UVC WebCam" mfg="Microsoft"
+    class="Camera" service="usbvideo" driver="{ca3e7ab9-b4c3-4ae6-8251-579ef933890f}\\0000"
+    hwids="USB\\VID_3277&PID_0051&REV_0202&MI_02 ; USB\\VID_3277&PID_0051&MI_02"
+    compat="USB\\COMPAT_VID_3277&Class_0e&SubClass_03&Prot_00 ; USB\\COMPAT_VID_3277&Class_0e&SubClass_03 ; USB\\COMPAT_VID_3277&Class_0e ; USB\\Class_0e&SubClass_03&Prot_00 ; USB\\Class_0e&SubClass_03 ; USB\\Class_0e"
+    location="0000.0014.0000.007.000.000.000.000.000"
+- USB\VID_3277&PID_0051&MI_04\6&204645B8&0&0004
+    desc="WinUsb Device" friendly="Camera DFU Device" mfg="WinUsb Device"
+    class="USBDevice" service="WINUSB" driver="{88bae032-5a81-49f0-bc3d-a4ff138216d6}\\0000"
+    hwids="USB\\VID_3277&PID_0051&REV_0202&MI_04 ; USB\\VID_3277&PID_0051&MI_04"
+    compat="USB\\MS_COMP_WINUSB ; USB\\COMPAT_VID_3277&Class_fe&SubClass_01&Prot_00 ; USB\\COMPAT_VID_3277&Class_fe&SubClass_01 ; USB\\COMPAT_VID_3277&Class_fe ; USB\\Class_fe&SubClass_01&Prot_00 ; USB\\Class_fe&SubClass_01 ; USB\\Class_fe"
+    location="0000.0014.0000.007.000.000.000.000.000"
+- USB\VID_0C2E&PID_FE32&MI_00\6&3AF21B86&0&0000
+    desc="USB Serial Device" friendly="USB Serial Device (COM5)" mfg="Microsoft"
+    class="Ports" service="usbser" driver="{4d36e978-e325-11ce-bfc1-08002be10318}\\0002"
+    hwids="USB\\VID_0C2E&PID_FE32&REV_0510&MI_00 ; USB\\VID_0C2E&PID_FE32&MI_00"
+    compat="USB\\COMPAT_VID_0c2e&Class_02&SubClass_02&Prot_01 ; USB\\COMPAT_VID_0c2e&Class_02&SubClass_02 ; USB\\COMPAT_VID_0c2e&Class_02 ; USB\\Class_02&SubClass_02&Prot_01 ; USB\\Class_02&SubClass_02 ; USB\\Class_02"
+    location="0000.0014.0000.002.000.000.000.000.000"
+- USB\VID_3277&PID_0051\200901010001
+    desc="USB Composite Device" friendly="" mfg="(Standard USB Host Controller)"
+    class="USB" service="usbccgp" driver="{36fc9e60-c465-11cf-8056-444553540000}\\0006"
+    hwids="USB\\VID_3277&PID_0051&REV_0202 ; USB\\VID_3277&PID_0051"
+    compat="USB\\COMPAT_VID_3277&DevClass_00&SubClass_00&Prot00 ; USB\\COMPAT_VID_3277&DevClass_00&SubClass_00 ; USB\\COMPAT_VID_3277&DevClass_00 ; USB\\DevClass_00&SubClass_00&Prot_00 ; USB\\DevClass_00&SubClass_00 ; USB\\DevClass_00 ; USB\\COMPOSITE"
+    location="Port_#0007.Hub_#0002"
+- USB\VID_3277&PID_0051&MI_00\6&204645B8&0&0000
+    desc="USB Video Device" friendly="USB2.0 FHD UVC WebCam" mfg="Microsoft"
+    class="Camera" service="usbvideo" driver="{ca3e7ab9-b4c3-4ae6-8251-579ef933890f}\\0001"
+    hwids="USB\\VID_3277&PID_0051&REV_0202&MI_00 ; USB\\VID_3277&PID_0051&MI_00"
+    compat="USB\\COMPAT_VID_3277&Class_0e&SubClass_03&Prot_00 ; USB\\COMPAT_VID_3277&Class_0e&SubClass_03 ; USB\\COMPAT_VID_3277&Class_0e ; USB\\Class_0e&SubClass_03&Prot_00 ; USB\\Class_0e&SubClass_03 ; USB\\Class_0e"
+    location="0000.0014.0000.007.000.000.000.000.000"
+- USB\VID_0B05&PID_193B\5&1423ACB5&0&8
+    desc="USB Input Device" friendly="" mfg="(Standard system devices)"
+    class="HIDClass" service="HidUsb" driver="{745a17a0-74d3-11d0-b6fe-00a0c90f57da}\\0015"
+    hwids="USB\\VID_0B05&PID_193B&REV_0013 ; USB\\VID_0B05&PID_193B"
+    compat="USB\\COMPAT_VID_0B05&Class_03&SubClass_01&Prot_01 ; USB\\COMPAT_VID_0B05&Class_03&SubClass_01 ; USB\\COMPAT_VID_0B05&Class_03 ; USB\\Class_03&SubClass_01&Prot_01 ; USB\\Class_03&SubClass_01 ; USB\\Class_03"
+    location="Port_#0008.Hub_#0002"
+- USB\VID_0B05&PID_19B6\5&1423ACB5&0&6
+    desc="USB Input Device" friendly="" mfg="(Standard system devices)"
+    class="HIDClass" service="HidUsb" driver="{745a17a0-74d3-11d0-b6fe-00a0c90f57da}\\0004"
+    hwids="USB\\VID_0B05&PID_19B6&REV_0003 ; USB\\VID_0B05&PID_19B6"
+    compat="USB\\COMPAT_VID_0B05&Class_03&SubClass_01&Prot_01 ; USB\\COMPAT_VID_0B05&Class_03&SubClass_01 ; USB\\COMPAT_VID_0B05&Class_03 ; USB\\Class_03&SubClass_01&Prot_01 ; USB\\Class_03&SubClass_01 ; USB\\Class_03"
+    location="Port_#0006.Hub_#0002"
+- USB\VID_0C2E&PID_FE32\RP4F-24624
+    desc="USB Composite Device" friendly="" mfg="(Standard USB Host Controller)"
+    class="USB" service="usbccgp" driver="{36fc9e60-c465-11cf-8056-444553540000}\\0009"
+    hwids="USB\\VID_0C2E&PID_FE32&REV_0510 ; USB\\VID_0C2E&PID_FE32"
+    compat="USB\\COMPAT_VID_0C2E&DevClass_00&SubClass_00&Prot00 ; USB\\COMPAT_VID_0C2E&DevClass_00&SubClass_00 ; USB\\COMPAT_VID_0C2E&DevClass_00 ; USB\\DevClass_00&SubClass_00&Prot_00 ; USB\\DevClass_00&SubClass_00 ; USB\\DevClass_00 ; USB\\COMPOSITE"
+    location="Port_#0002.Hub_#0002"
+- USBPRINT\HONEYWELL_RP4F-203\7&2E77D9E&0&USB002
+    desc="Honeywell RP4f (203 dpi)" friendly="" mfg="Honeywell"
+    class="Printer" service="" driver="{4d36e979-e325-11ce-bfc1-08002be10318}\\0000"
+    hwids="USBPRINT\\Honeywell_RP4f-203477C ; Honeywell_RP4f-203477C"
+    compat="USBPRINT\\1284_CID_Honeywell_RP4f-20 ; 1284_CID_Honeywell_RP4f-20 ; CID_MS_GENERICPRINT"
+    location=""
+- USB\VID_0C2E&PID_FE32&MI_02\6&3AF21B86&0&0002
+    desc="USB Printing Support" friendly="Honeywell  RP4f-203" mfg="Microsoft"
+    class="USB" service="usbprint" driver="{36fc9e60-c465-11cf-8056-444553540000}\\0010"
+    hwids="USB\\VID_0C2E&PID_FE32&REV_0510&MI_02 ; USB\\VID_0C2E&PID_FE32&MI_02"
+    compat="USB\\COMPAT_VID_0c2e&Class_07&SubClass_01&Prot_02 ; USB\\COMPAT_VID_0c2e&Class_07&SubClass_01 ; USB\\COMPAT_VID_0c2e&Class_07 ; USB\\Class_07&SubClass_01&Prot_02 ; USB\\Class_07&SubClass_01 ; USB\\Class_07"
+    location="0000.0014.0000.002.000.000.000.000.000"
+- USBPRINT\HONEYWELL_RP4F-203\7&2E77D9E&0&USB002
+    desc="Honeywell RP4f (203 dpi)" friendly="" mfg="Honeywell"
+    class="Printer" service="" driver="{4d36e979-e325-11ce-bfc1-08002be10318}\\0000"
+    hwids="USBPRINT\\Honeywell_RP4f-203477C ; Honeywell_RP4f-203477C"
+    compat="USBPRINT\\1284_CID_Honeywell_RP4f-20 ; 1284_CID_Honeywell_RP4f-20 ; CID_MS_GENERICPRINT"
+    location=""
+- BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\7&13CF1A65&0&000000000000_00000000
+    desc="Standard Serial over Bluetooth link" friendly="Standard Serial over Bluetooth link (COM3)" mfg="Microsoft"
+    class="Ports" service="BTHMODEM" driver="{4d36e978-e325-11ce-bfc1-08002be10318}\\0001"
+    hwids="BTHENUM\\{00001101-0000-1000-8000-00805f9b34fb}_LOCALMFG&0000"
+    compat="BTHENUM\\{00001101-0000-1000-8000-00805f9b34fb} ; BTHENUM\\{00001101-0000-1000-8000-00805f9b34fb}_GENERIC"
+    location=""
+- USB\VID_0C2E&PID_FE32&MI_00\6&3AF21B86&0&0000
+    desc="USB Serial Device" friendly="USB Serial Device (COM5)" mfg="Microsoft"
+    class="Ports" service="usbser" driver="{4d36e978-e325-11ce-bfc1-08002be10318}\\0002"
+    hwids="USB\\VID_0C2E&PID_FE32&REV_0510&MI_00 ; USB\\VID_0C2E&PID_FE32&MI_00"
+    compat="USB\\COMPAT_VID_0c2e&Class_02&SubClass_02&Prot_01 ; USB\\COMPAT_VID_0c2e&Class_02&SubClass_02 ; USB\\COMPAT_VID_0c2e&Class_02 ; USB\\Class_02&SubClass_02&Prot_01 ; USB\\Class_02&SubClass_02 ; USB\\Class_02"
+    location="0000.0014.0000.002.000.000.000.000.000"
+- BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0002\7&13CF1A65&0&DC1D30A4EBA6_C00000000
+    desc="Standard Serial over Bluetooth link" friendly="Standard Serial over Bluetooth link (COM4)" mfg="Microsoft"
+    class="Ports" service="BTHMODEM" driver="{4d36e978-e325-11ce-bfc1-08002be10318}\\0000"
+    hwids="BTHENUM\\{00001101-0000-1000-8000-00805f9b34fb}_LOCALMFG&0002"
+    compat="BTHENUM\\{00001101-0000-1000-8000-00805f9b34fb} ; BTHENUM\\{00001101-0000-1000-8000-00805f9b34fb}_GENERIC"
+    location=""
+==== USBPRINT interfaces: 1 ====
+  \\?\USB#VID_0C2E&PID_FE32&MI_02#6&3af21b86&0&0002#{28d78fad-5a12-11d1-ae5b-0000f803a8c2}
+==== COMPORT interfaces: 3 ====
+  \\?\BTHENUM#{00001101-0000-1000-8000-00805f9b34fb}_LOCALMFG&0002#7&13cf1a65&0&DC1D30A4EBA6_C00000000#{86e0d1e0-8089-11d0-9ce4-08003e301f73}
+  \\?\BTHENUM#{00001101-0000-1000-8000-00805f9b34fb}_LOCALMFG&0000#7&13cf1a65&0&000000000000_00000000#{86e0d1e0-8089-11d0-9ce4-08003e301f73}
+  \\?\USB#VID_0C2E&PID_FE32&MI_00#6&3AF21B86&0&0000#{86e0d1e0-8089-11d0-9ce4-08003e301f73}
+IEEE1284 ID: kkMFG:Honeywell ;CMD:FP;MDL:RP4f-203;CLS:PRINTER;DES:Honeywell RP4f-203 Label Printer;CID:Honeywell_RP4f-20
+==== Network adapters ====
+- Local Area Connection* 1 | Microsoft Wi-Fi Direct Virtual Adapter | status=2 | mac=F8 FE 5E 7D EA 4D | ips=[fe80::ca11:11a8:5573:7d7b 169.254.15.155] | gw=[]
+- Local Area Connection* 2 | Microsoft Wi-Fi Direct Virtual Adapter #2 | status=2 | mac=FA FE 5E 7D EA 4C | ips=[fe80::78d2:7720:87b5:cca5 169.254.176.117] | gw=[]
+- Wi-Fi | Intel(R) Wi-Fi 6E AX211 160MHz | status=1 | mac=F8 FE 5E 7D EA 4C | ips=[2600:1004:b2fb:9332:9bd9:cee9:5016:cc15 2600:1004:b2fb:9332:78d1:296:e8d9:99f fe80::a59f:efab:f97a:4a6b 172.20.10.3] | gw=[]
+- Bluetooth Network Connection | Bluetooth Device (Personal Area Network) | status=2 | mac=F8 FE 5E 7D EA 50 | ips=[fe80::4d74:2e65:bb11:c660 169.254.128.193] | gw=[]
+- Loopback Pseudo-Interface 1 | Software Loopback Interface 1 | status=1 | mac= | ips=[::1 127.0.0.1] | gw=[]
+(enumeration only - no probe_cmds.txt)
+DONE

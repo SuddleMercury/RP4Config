@@ -1,0 +1,134 @@
+RP4 probe  2026-10-21T11:33:39-04:00
+==== Present USB / USBPRINT / Ports devices ====
+- USB\VID_0C2E&PID_FE32&MI_02\6&3AF21B86&0&0002
+    desc="USB Printing Support" friendly="Honeywell  RP4f-203" mfg="Microsoft"
+    class="USB" service="usbprint" driver="{36fc9e60-c465-11cf-8056-444553540000}\\0010"
+    hwids="USB\\VID_0C2E&PID_FE32&REV_0510&MI_02 ; USB\\VID_0C2E&PID_FE32&MI_02"
+    compat="USB\\COMPAT_VID_0c2e&Class_07&SubClass_01&Prot_02 ; USB\\COMPAT_VID_0c2e&Class_07&SubClass_01 ; USB\\COMPAT_VID_0c2e&Class_07 ; USB\\Class_07&SubClass_01&Prot_02 ; USB\\Class_07&SubClass_01 ; USB\\Class_07"
+    location="0000.0014.0000.002.000.000.000.000.000"
+- USB\VID_0C2E&PID_FE32&MI_00\6&3AF21B86&0&0000
+    desc="USB Serial Device" friendly="USB Serial Device (COM5)" mfg="Microsoft"
+    class="Ports" service="usbser" driver="{4d36e978-e325-11ce-bfc1-08002be10318}\\0002"
+    hwids="USB\\VID_0C2E&PID_FE32&REV_0510&MI_00 ; USB\\VID_0C2E&PID_FE32&MI_00"
+    compat="USB\\COMPAT_VID_0c2e&Class_02&SubClass_02&Prot_01 ; USB\\COMPAT_VID_0c2e&Class_02&SubClass_02 ; USB\\COMPAT_VID_0c2e&Class_02 ; USB\\Class_02&SubClass_02&Prot_01 ; USB\\Class_02&SubClass_02 ; USB\\Class_02"
+    location="0000.0014.0000.002.000.000.000.000.000"
+- USB\VID_0C2E&PID_FE32\RP4F-24624
+    desc="USB Composite Device" friendly="" mfg="(Standard USB Host Controller)"
+    class="USB" service="usbccgp" driver="{36fc9e60-c465-11cf-8056-444553540000}\\0009"
+    hwids="USB\\VID_0C2E&PID_FE32&REV_0510 ; USB\\VID_0C2E&PID_FE32"
+    compat="USB\\COMPAT_VID_0C2E&DevClass_00&SubClass_00&Prot00 ; USB\\COMPAT_VID_0C2E&DevClass_00&SubClass_00 ; USB\\COMPAT_VID_0C2E&DevClass_00 ; USB\\DevClass_00&SubClass_00&Prot_00 ; USB\\DevClass_00&SubClass_00 ; USB\\DevClass_00 ; USB\\COMPOSITE"
+    location="Port_#0002.Hub_#0002"
+- USBPRINT\HONEYWELL_RP4F-203\7&2E77D9E&0&USB002
+    desc="Honeywell RP4f (203 dpi)" friendly="" mfg="Honeywell"
+    class="Printer" service="" driver="{4d36e979-e325-11ce-bfc1-08002be10318}\\0000"
+    hwids="USBPRINT\\Honeywell_RP4f-203477C ; Honeywell_RP4f-203477C"
+    compat="USBPRINT\\1284_CID_Honeywell_RP4f-20 ; 1284_CID_Honeywell_RP4f-20 ; CID_MS_GENERICPRINT"
+    location=""
+- USB\VID_0C2E&PID_FE32&MI_02\6&3AF21B86&0&0002
+    desc="USB Printing Support" friendly="Honeywell  RP4f-203" mfg="Microsoft"
+    class="USB" service="usbprint" driver="{36fc9e60-c465-11cf-8056-444553540000}\\0010"
+    hwids="USB\\VID_0C2E&PID_FE32&REV_0510&MI_02 ; USB\\VID_0C2E&PID_FE32&MI_02"
+    compat="USB\\COMPAT_VID_0c2e&Class_07&SubClass_01&Prot_02 ; USB\\COMPAT_VID_0c2e&Class_07&SubClass_01 ; USB\\COMPAT_VID_0c2e&Class_07 ; USB\\Class_07&SubClass_01&Prot_02 ; USB\\Class_07&SubClass_01 ; USB\\Class_07"
+    location="0000.0014.0000.002.000.000.000.000.000"
+- USB\VID_0C2E&PID_FE32&MI_00\6&3AF21B86&0&0000
+    desc="USB Serial Device" friendly="USB Serial Device (COM5)" mfg="Microsoft"
+    class="Ports" service="usbser" driver="{4d36e978-e325-11ce-bfc1-08002be10318}\\0002"
+    hwids="USB\\VID_0C2E&PID_FE32&REV_0510&MI_00 ; USB\\VID_0C2E&PID_FE32&MI_00"
+    compat="USB\\COMPAT_VID_0c2e&Class_02&SubClass_02&Prot_01 ; USB\\COMPAT_VID_0c2e&Class_02&SubClass_02 ; USB\\COMPAT_VID_0c2e&Class_02 ; USB\\Class_02&SubClass_02&Prot_01 ; USB\\Class_02&SubClass_02 ; USB\\Class_02"
+    location="0000.0014.0000.002.000.000.000.000.000"
+==== USBPRINT interfaces: 1 ====
+  \\?\USB#VID_0C2E&PID_FE32&MI_02#6&3af21b86&0&0002#{28d78fad-5a12-11d1-ae5b-0000f803a8c2}
+==== COMPORT interfaces: 3 ====
+  \\?\BTHENUM#{00001101-0000-1000-8000-00805f9b34fb}_LOCALMFG&0002#7&13cf1a65&0&DC1D30A4EBA6_C00000000#{86e0d1e0-8089-11d0-9ce4-08003e301f73}
+  \\?\BTHENUM#{00001101-0000-1000-8000-00805f9b34fb}_LOCALMFG&0000#7&13cf1a65&0&000000000000_00000000#{86e0d1e0-8089-11d0-9ce4-08003e301f73}
+  \\?\USB#VID_0C2E&PID_FE32&MI_00#6&3AF21B86&0&0000#{86e0d1e0-8089-11d0-9ce4-08003e301f73}
+IEEE1284 ID: kkMFG:Honeywell ;CMD:FP;MDL:RP4f-203;CLS:PRINTER;DES:Honeywell RP4f-203 Label Printer;CID:Honeywell_RP4f-20
+==== Network adapters ====
+- Local Area Connection* 1 | Microsoft Wi-Fi Direct Virtual Adapter | status=2 | mac=F8 FE 5E 7D EA 4D | ips=[fe80::ca11:11a8:5573:7d7b 169.254.15.155] | gw=[]
+- Local Area Connection* 2 | Microsoft Wi-Fi Direct Virtual Adapter #2 | status=2 | mac=FA FE 5E 7D EA 4C | ips=[fe80::78d2:7720:87b5:cca5 169.254.176.117] | gw=[]
+- Wi-Fi | Intel(R) Wi-Fi 6E AX211 160MHz | status=1 | mac=F8 FE 5E 7D EA 4C | ips=[2600:1004:b2f1:89f4:8993:d8a9:746b:b4bb 2600:1004:b2f1:89f4:7934:c4d8:90c:ae56 fe80::a59f:efab:f97a:4a6b 172.20.10.3] | gw=[]
+- Bluetooth Network Connection | Bluetooth Device (Personal Area Network) | status=2 | mac=F8 FE 5E 7D EA 50 | ips=[fe80::4d74:2e65:bb11:c660 169.254.128.193] | gw=[]
+- Loopback Pseudo-Interface 1 | Software Loopback Interface 1 | status=1 | mac= | ips=[::1 127.0.0.1] | gw=[]
+==== PROBING \\?\USB#VID_0C2E&PID_FE32&MI_02#6&3af21b86&0&0002#{28d78fad-5a12-11d1-ae5b-0000f803a8c2} ====
+  [unsolicited 793 bytes] SER-COM,UART1,BAUDRATE,115200\n
+SER-COM,UART1,CHAR LENGTH,8\n
+SER-COM,UART1,PARITY,NONE\n
+SER-COM,UART1,STOPBITS,1\n
+SER-COM,UART1,FLOWCONTROL,RTS/CTS,DISABLE\n
+SER-COM,UART1,FLOWCONTROL,ENQ/ACK,DISABLE\n
+SER-COM,UART1,FLOWCONTROL,XON/XOFF,DATA TO HOST,DISABLE\n
+SER-COM,UART1,FLOWCONTROL,XON/XOFF,DATA FROM HOST,DISABLE\n
+SER-COM,UART1,NEW LINE,CR/LF\n
+MEDIA,MEDIA TYPE,LABEL (W GAPS)\n
+MEDIA,PAPER TYPE,DIRECT THERMAL\n
+MEDIA,MEDIA SIZE,XSTART,0\n
+MEDIA,MEDIA SIZE,WIDTH,864\n
+MEDIA,MEDIA SIZE,LENGTH,1200\n
+PRINT DEFS,CLIP DEFAULT,Off\n
+Tear Off\n
+FEEDADJ,LABELTOP,0\n
+FEEDADJ,LABELREST,0\n
+FEEDADJ,STARTADJ,-93\n
+FEEDADJ,STOPADJ,0\n
+MEDIA,TESTFEED MODE,SLOW\n
+MEDIA,LEN (SLOW MODE),0\n
+PRINT DEFS,PRINT SPEED,102\n
+COM,USB KEYBOARD,U.S./U.K.\n
+# PRINT DEFS,CMD LANGUAGE,Autosense\n
+# NETWORK,NAMESERVER,0.0.0.0\n
+NET-COM,NET1,NEW LINE,CR/LF\n
+
+  >> VERSION  (? VERSION$\r\n
+)
+     << (no response)
+  >> SSIDGET  (SETUP GET "Network,WLAN,SSID",A$\r\n
+)
+     << (no response)
+  >> PRINT A  (? A$\r\n
+)
+     << (no response)
+  >> SETUPWRITE usb1  (SETUP WRITE "usb1:"\r\n
+)
+     << 793 bytes:
+SER-COM,UART1,BAUDRATE,115200\n
+SER-COM,UART1,CHAR LENGTH,8\n
+SER-COM,UART1,PARITY,NONE\n
+SER-COM,UART1,STOPBITS,1\n
+SER-COM,UART1,FLOWCONTROL,RTS/CTS,DISABLE\n
+SER-COM,UART1,FLOWCONTROL,ENQ/ACK,DISABLE\n
+SER-COM,UART1,FLOWCONTROL,XON/XOFF,DATA TO HOST,DISABLE\n
+SER-COM,UART1,FLOWCONTROL,XON/XOFF,DATA FROM HOST,DISABLE\n
+SER-COM,UART1,NEW LINE,CR/LF\n
+MEDIA,MEDIA TYPE,LABEL (W GAPS)\n
+MEDIA,PAPER TYPE,DIRECT THERMAL\n
+MEDIA,MEDIA SIZE,XSTART,0\n
+MEDIA,MEDIA SIZE,WIDTH,864\n
+MEDIA,MEDIA SIZE,LENGTH,1200\n
+PRINT DEFS,CLIP DEFAULT,Off\n
+Tear Off\n
+FEEDADJ,LABELTOP,0\n
+FEEDADJ,LABELREST,0\n
+FEEDADJ,STARTADJ,-93\n
+FEEDADJ,STOPADJ,0\n
+MEDIA,TESTFEED MODE,SLOW\n
+MEDIA,LEN (SLOW MODE),0\n
+PRINT DEFS,PRINT SPEED,102\n
+COM,USB KEYBOARD,U.S./U.K.\n
+# PRINT DEFS,CMD LANGUAGE,Autosense\n
+# NETWORK,NAMESERVER,0.0.0.0\n
+NET-COM,NET1,NEW LINE,CR/LF\n
+
+==== PROBING \\?\USB#VID_0C2E&PID_FE32&MI_00#6&3AF21B86&0&0000#{86e0d1e0-8089-11d0-9ce4-08003e301f73} ====
+  >> VERSION  (? VERSION$\r\n
+)
+     << (no response)
+  >> SSIDGET  (SETUP GET "Network,WLAN,SSID",A$\r\n
+)
+     << (no response)
+  >> PRINT A  (? A$\r\n
+)
+     << (no response)
+  >> SETUPWRITE usb1  (SETUP WRITE "usb1:"\r\n
+)
+     << (no response)
+DONE

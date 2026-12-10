@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RP4 Configurator</title>
+<style>
+:root{
+  --bg:#14161a; --panel:#1c1f25; --panel2:#22262d; --line:#2e333c; --text:#e6e8eb; --muted:#9aa3ae; --dim:#6b7480;
+  --accent:#f2a33a; --accent2:#ffbe5c; --ok:#4cc38a; --warn:#f2c94c; --bad:#ef5b5b; --info:#5aa9f2;
+  --mono: "Cascadia Mono","Consolas",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;user-select:none}
+input,select,textarea,button{font:inherit;color:inherit}
+.selectable,.selectable *{user-select:text}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#101215;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
+.brand .mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--accent),#c96f12);display:grid;place-items:center;color:#1a1206;font-weight:800;font-size:13px}
+.brand small{display:block;color:var(--dim);font-weight:400;font-size:11.5px}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.pill.on .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(76,195,138,.18)}
+.pill.on{color:var(--text)}
+.pill.err .dot{background:var(--bad)}
+.pill.busy .dot{background:var(--warn);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+select,input[type=text],input[type=password],input[type=number],textarea{background:#0f1114;border:1px solid var(--line);border-radius:7px;padding:7px 10px;outline:none;min-width:0}
+select:focus,input:focus,textarea:focus{border-color:var(--accent)}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:#47505c;background:#282d35}
+button.primary{background:var(--accent);border-color:var(--accent);color:#1b1306;font-weight:600}
+button.primary:hover{background:var(--accent2)}
+button.danger{border-color:#5a2a2a;color:#ffb3b3}
+button:disabled{opacity:.45;cursor:default}
+.main{flex:1;display:flex;min-height:0}
+nav{width:200px;background:#121418;border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:3px}
+nav button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:transparent;padding:9px 12px;border-radius:8px;color:var(--muted)}
+nav button:hover{background:var(--panel)}
+nav button.active{background:var(--panel2);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+nav svg{width:17px;height:17px;flex:none}
+nav .foot{margin-top:auto;font-size:11.5px;color:var(--dim);padding:8px 12px}
+section.view{display:none;flex:1;overflow:auto;padding:20px 24px 30px}
+section.view.active{display:block}
+h2{margin:0 0 4px;font-size:19px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:15px 16px}
+.card h3{margin:0 0 10px;font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+.kv div:nth-child(odd){color:var(--muted)}
+.kv div:nth-child(even){font-family:var(--mono);font-size:13px;word-break:break-all;user-select:text}
+.big{font-size:26px;font-weight:600;font-family:var(--mono)}
+.badge{display:inline-block;padding:2px 8px;border-radius:5px;font-size:12px;background:var(--panel2);border:1px solid var(--line)}
+.badge.ok{color:var(--ok);border-color:rgba(76,195,138,.4)}
+.badge.bad{color:var(--bad);border-color:rgba(239,91,91,.4)}
+.badge.warn{color:var(--warn);border-color:rgba(242,201,76,.4)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;padding:7px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+td{padding:6px 10px;border-bottom:1px solid #262a31;vertical-align:top}
+td.path{color:var(--muted)}
+td.val{font-family:var(--mono);user-select:text}
+tr.click:hover td{background:#22262d;cursor:pointer}
+tr.changed td{background:rgba(242,163,58,.08)}
+.form{display:grid;grid-template-columns:200px minmax(0,420px);gap:12px 18px;align-items:center}
+.form label{color:var(--muted)}
+.form .hint{grid-column:2;color:var(--dim);font-size:12px;margin-top:-6px}
+.form h4{grid-column:1/-1;margin:14px 0 0;font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--accent);font-weight:600;border-top:1px solid var(--line);padding-top:14px}
+.form h4:first-child{border-top:0;padding-top:0;margin-top:0}
+.row{display:flex;gap:8px;align-items:center}
+.row > input[type=text],.row > input[type=password]{flex:1}
+.check{display:flex;align-items:center;gap:8px;color:var(--text)}
+.note{background:rgba(90,169,242,.08);border:1px solid rgba(90,169,242,.3);color:#cfe4fa;border-radius:9px;padding:10px 13px;font-size:13px;margin-bottom:16px}
+.note.warn{background:rgba(242,201,76,.07);border-color:rgba(242,201,76,.35);color:#f5e3a6}
+.note.bad{background:rgba(239,91,91,.08);border-color:rgba(239,91,91,.35);color:#ffc9c9}
+.console{display:flex;flex-direction:column;height:calc(100vh - 175px);min-height:320px}
+.term{flex:1;background:#0c0d10;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font-family:var(--mono);font-size:12.8px;white-space:pre-wrap;word-break:break-all;user-select:text}
+.term .o{color:var(--accent2)}
+.term .i{color:#d7dde4}
+.term .e{color:var(--bad)}
+.term .n{color:var(--dim)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.quick button{font-size:12px;padding:5px 10px}
+.log{height:calc(100vh - 170px)}
+.log .ln{display:grid;grid-template-columns:96px 46px 1fr;gap:8px;padding:2px 0;border-bottom:1px solid #17191d}
+.log .t{color:var(--dim)} .log .d{font-weight:600}
+.log .d.out{color:var(--accent2)} .log .d.in{color:var(--info)} .log .d.err{color:var(--bad)} .log .d.info{color:var(--ok)}
+.empty{color:var(--dim);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.bar{height:8px;background:#0f1114;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+#toast{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:9}
+.t{}
+.toast{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--info);padding:10px 14px;border-radius:8px;max-width:420px;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:slide .2s}
+.toast.ok{border-left-color:var(--ok)} .toast.bad{border-left-color:var(--bad)}
+@keyframes slide{from{transform:translateY(8px);opacity:0}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:8}
+.modal.show{display:grid}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(560px,92vw)}
+.modal h3{margin:0 0 12px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid var(--dim);border-top-color:var(--accent);border-radius:50%;animation:rot .8s linear infinite;vertical-align:-2px}
+@keyframes rot{to{transform:rotate(360deg)}}
+.netlist{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;background:#15171b;max-height:330px;overflow:auto;display:none}
+.netlist.show{display:block}
+.net{display:grid;grid-template-columns:28px 1fr 120px 90px 110px;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #23272e;cursor:pointer}
+.net:hover{background:#1e2228}
+.net.sel{background:rgba(242,163,58,.12);box-shadow:inset 3px 0 0 var(--accent)}
+.net.dis{opacity:.5;cursor:not-allowed}
+.net .nm{font-weight:600;word-break:break-all}
+.net .sm{font-size:11.5px;color:var(--muted)}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:16px}
+.bars i{width:4px;background:#3a414c;border-radius:1px}
+.bars i.on{background:var(--ok)}
+.nethead{display:grid;grid-template-columns:28px 1fr 120px 90px 110px;gap:10px;padding:7px 12px;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--line);position:sticky;top:0;background:#15171b}
+.diag{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:start;padding:12px 14px;border-bottom:1px solid #23272e}
+.diag:last-child{border-bottom:0}
+.diag .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#111}
+.diag .ic.ok{background:var(--ok)} .diag .ic.warn{background:var(--warn)} .diag .ic.fail{background:var(--bad)} .diag .ic.info{background:#5b6573;color:#e6e8eb}
+.diag .t{font-weight:600} .diag .d{color:var(--muted);font-size:13px;margin-top:2px;user-select:text}
+.diag .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.diag .acts button{font-size:12.5px;padding:5px 10px}
+.dgroup{font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin:16px 0 6px;font-weight:600}
+.scroll{max-height:calc(100vh - 230px);overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">RP</div><div>RP4 Configurator<small>Honeywell mobile printer utility</small></div></div>
+  <span id="connPill" class="pill"><span class="dot"></span><span id="connText">Not connected</span></span>
+  <span id="modePill" class="pill" title="Printer command mode" style="display:none"><span class="dot"></span><span id="modeText"></span></span>
+  <div class="spacer"></div>
+  <select id="devSel" style="width:330px"><option>Searching for printers…</option></select>
+  <button id="btnScan" title="Search again">Rescan</button>
+  <button id="btnForce" title="Keep trying every way in until the printer answers">Force connect</button>
+  <button id="btnConnect" class="primary">Connect</button>
+</header>
+<div class="main">
+<nav>
+  <button data-v="dash" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Live status</button>
+  <button data-v="wifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg>Wi‑Fi setup</button>
+  <button data-v="ip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>IP address</button>
+  <button data-v="diag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Diagnostics</button>
+  <button data-v="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>All settings</button>
+  <button data-v="console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 4 4-4 4M12 16h7"/></svg>Command console</button>
+  <button data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Activity log</button>
+  <div class="foot" id="footVer">v—</div>
+</nav>
+
+<!-- LIVE STATUS -->
+<section class="view active" id="v-dash">
+  <div class="toolbar">
+    <div><h2>Live status</h2><p class="sub" style="margin:0">Read directly from the printer over USB.</p></div>
+    <div class="spacer"></div>
+    <label class="check"><input type="checkbox" id="autoRef" checked> Auto‑refresh every</label>
+    <select id="refInt"><option value="3000">3 s</option><option value="5000" selected>5 s</option><option value="10000">10 s</option></select>
+    <button id="btnRefresh">Refresh now</button>
+    <button id="btnCfgLabel" title="Print the printer's configuration label">Print configuration label</button>
+    <button id="btnReboot" class="danger" title="Restart the printer (it reconnects automatically)">Restart printer</button>
+    <span class="muted" id="lastUpd"></span>
+  </div>
+  <div id="dashNote"></div>
+  <div class="grid">
+    <div class="card"><h3>Live Wi‑Fi connection <span id="linkBadge"></span></h3><div id="sig"></div><div class="kv" id="kvLive"></div></div>
+    <div class="card"><h3>Saved Wi‑Fi profile</h3><div class="kv" id="kvWifi"></div></div>
+    <div class="card"><h3>Printer</h3><div class="kv" id="kvPrinter"></div></div>
+    <div class="card" style="grid-column:1/-1"><h3>Battery <span id="batBadge"></span></h3><div id="pwr"></div><div class="kv" id="kvBat" style="margin-top:12px"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>All Wi‑Fi settings reported by the printer <span class="badge" id="wlanCount">0</span></h3>
+    <div style="max-height:380px;overflow:auto"><table><thead><tr><th style="width:55%">Setting</th><th>Value</th></tr></thead><tbody id="wlanTbl"></tbody></table></div>
+  </div>
+</section>
+
+<!-- WIFI -->
+<section class="view" id="v-wifi">
+  <h2>Wi‑Fi setup</h2>
+  <p class="sub">Join the printer to your wireless network. The form is pre‑filled with what the printer currently has.</p>
+  <div id="wifiNote" class="note">Connect to the printer first, then press <b>Load current settings</b>.</div>
+  <div class="toolbar"><button id="btnWifiLoad">Load current settings</button>
+    <div class="spacer"></div>
+    <button id="btnProfSave" title="Save these Wi‑Fi settings (including the password) to a file for setting up other printers">Save profile to file…</button>
+    <button id="btnProfLoad" title="Fill this form from a saved profile file">Load profile from file…</button>
+    <input type="file" id="profFile" accept=".json,.rp4wifi" style="display:none"></div>
+  <div class="card" style="max-width:720px">
+  <div class="form">
+    <h4>Administrator login</h4>
+    <label>Account</label><select id="wUser"><option>itadmin</option><option>admin</option></select>
+    <label>Password</label><div class="row"><input type="password" id="wAdminPass" value="pass"><button class="eye" data-for="wAdminPass">Show</button></div>
+    <div class="hint">Factory default password is <span class="mono">pass</span>. Network changes require this login.</div>
+
+    <h4>Network</h4>
+    <label>Wi‑Fi radio</label><select id="wRadio"><option value="Enable">On</option><option value="Disable">Off</option><option value="">Keep current</option></select>
+    <label>Network name (SSID)</label><div class="row"><input type="text" id="wSsid" maxlength="32" placeholder="Pick from the list or type it"><button id="btnScanNet" class="primary">Find networks</button></div>
+    <div class="netlist" id="netList"></div>
+    <div class="hint" id="scanHint" style="grid-column:1/-1;margin-top:-4px"></div>
+    <label></label><label class="check"><input type="checkbox" id="wHidden"> Network is hidden (does not broadcast its name)</label>
+    <label>Band</label><select id="wBand"><option value="">Keep current</option><option>2.4 GHz</option><option>5 GHz</option></select>
+    <label>Power mode</label><select id="wPower"><option value="">Keep current</option><option>Constant Awake</option><option>Fast Power Saving</option><option>Power Saving</option></select>
+    <div class="hint">“Constant Awake” gives the most reliable connection; power saving modes extend battery life.</div>
+
+    <h4>Security</h4>
+    <label>Security type</label><select id="wSec"><option>Pre-Shared Key</option><option>None</option><option>WEP (static)</option></select>
+    <label id="lAssoc">Encryption</label><select id="wAssoc"><option>WPA2/AES</option><option>WPA/WPA2 Mixed</option><option>WPA/TKIP</option></select>
+    <label id="lPsk">Wi‑Fi password</label><div class="row" id="rPsk"><input type="password" id="wPsk" maxlength="64" placeholder="8–63 characters"><button class="eye" data-for="wPsk">Show</button></div>
+    <label id="lKeep"></label><label class="check" id="rKeep"><input type="checkbox" id="wKeep"> Keep the password already stored in the printer</label>
+    <label id="lReveal"></label><div id="rReveal"><button id="btnReveal">Show the password saved in the printer</button><div class="hint" id="revealHint" style="margin-top:6px"></div></div>
+    <label id="lWep" style="display:none">WEP key</label><input type="text" id="wWep" style="display:none" placeholder="hex, e.g. 0x68336c6c30">
+
+    <h4>IP address</h4>
+    <label></label><div class="hint" style="grid-column:2;margin:0">IP address settings (automatic or static) are on the <a href="#" data-go="ip" style="color:var(--accent)">IP address</a> page.</div>
+
+    <h4>Finish</h4>
+    <label></label><label class="check"><input type="checkbox" id="wReboot" checked> Restart the printer afterwards so the new settings take effect</label>
+    <label></label><div class="row"><button class="primary" id="btnApply">Apply to printer</button><span id="applySpin"></span></div>
+  </div>
+  </div>
+  <div id="applyRes" style="max-width:720px;margin-top:14px"></div>
+</section>
+
+<!-- IP ADDRESS -->
+<section class="view" id="v-ip">
+  <h2>IP address</h2>
+  <p class="sub">Set how the printer gets its network address. This works whether or not the printer is connected to Wi‑Fi right now – it uses the address as soon as it joins.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr));max-width:1100px">
+    <div class="card"><h3>Current address</h3><div class="kv" id="kvIpNow"></div></div>
+    <div class="card"><h3>This PC's networks</h3><div id="pcNets" class="muted">—</div></div>
+  </div>
+  <div class="card" style="max-width:720px;margin-top:14px">
+  <div class="form">
+    <h4>Administrator login</h4>
+    <label>Account</label><select id="ipUser"><option>itadmin</option><option>admin</option></select>
+    <label>Password</label><div class="row"><input type="password" id="ipPass" value="pass"><button class="eye" data-for="ipPass">Show</button></div>
+
+    <h4>Address</h4>
+    <label>Assignment</label><div class="row" style="gap:18px"><label class="check"><input type="radio" name="ipm" value="DHCP" id="ipDhcp"> Automatic (DHCP)</label><label class="check"><input type="radio" name="ipm" value="Manual" id="ipStatic"> Static</label></div>
+    <label class="ips">IP address</label><div class="row ips"><input type="text" id="ipAddr" placeholder="e.g. 192.168.1.50"><button id="btnIpCheck" title="Ask the network whether another device already uses this address">Check if free</button></div>
+    <label class="ips">Subnet mask</label><input class="ips" type="text" id="ipMask" placeholder="filled in automatically">
+    <label class="ips">Gateway (router)</label><input class="ips" type="text" id="ipGw" placeholder="filled in automatically">
+    <div class="hint ips" id="ipHint" style="grid-column:1/-1;margin:0"></div>
+    <div id="ipProblems" style="grid-column:1/-1"></div>
+
+    <h4>Finish</h4>
+    <label></label><label class="check"><input type="checkbox" id="ipReboot" checked> Restart the printer afterwards so the new address takes effect</label>
+    <label></label><div class="row"><button class="primary" id="btnIpApply">Apply to printer</button><span id="ipSpin"></span></div>
+  </div></div>
+  <div id="ipRes" style="max-width:720px;margin-top:14px"></div>
+</section>
+
+<!-- DIAGNOSTICS -->
+<section class="view" id="v-diag">
+  <h2>Diagnostics</h2><p class="sub">Checks the printer, battery, Wi‑Fi and network, and offers one‑click fixes.</p>
+  <div class="toolbar"><button class="primary" id="btnDiag">Run diagnostics</button></div>
+  <div id="diagSum"></div>
+  <div id="diagList"><div class="empty">Press <b>Run diagnostics</b>. It takes about 15–20 seconds.</div></div>
+  <div class="card" style="margin-top:18px"><h3>Printer command mode</h3>
+    <div class="kv" id="kvMode" style="margin-bottom:12px"></div>
+    <div class="row" style="flex-wrap:wrap;gap:10px">
+      <select id="langSel"><option value="Autosense">Autosense (recommended)</option><option>Fingerprint</option><option>Direct Protocol</option><option>ZSim</option><option>DSim</option><option>IPL</option><option>CSim</option></select>
+      <button class="primary" id="btnLang">Change mode and restart printer</button>
+    </div>
+    <div class="hint" id="langHint" style="margin-top:8px"></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Quick fixes</h3>
+    <div class="quick" style="margin:0">
+      <button data-fix="calibrate" data-confirm="The printer will feed a few labels to measure them. Continue?">Calibrate media (label gap sensor)</button>
+      <button data-fix="clock">Set printer clock from this PC</button>
+      <button data-fix="reboot" data-confirm="Restart the printer now?">Restart printer</button>
+      <button data-fix="reconnect">Reconnect USB</button>
+      <button data-fix="lang_autosense" data-confirm="Set the command language to Autosense? Takes effect after a restart.">Command language → Autosense</button>
+      <button data-fix="wifi_factory" data-confirm="Reset the Wi‑Fi settings to factory defaults (network HONEYWELL, no security, DHCP)?" class="danger">Reset Wi‑Fi to factory defaults</button>
+    </div>
+  </div>
+</section>
+
+<!-- ALL SETTINGS -->
+<section class="view" id="v-all">
+  <h2>All settings</h2>
+  <p class="sub">Every setting the printer reports. Click a row to change it.</p>
+  <div class="toolbar">
+    <select id="secSel"><option value="">Everything</option><option>Communications</option><option>System Settings</option><option>Printing</option><option>Alerts</option><option>Services</option></select>
+    <button id="btnDump" class="primary">Read from printer</button>
+    <input type="text" id="flt" placeholder="Filter…" style="width:260px">
+    <span class="muted" id="dumpInfo"></span>
+    <div class="spacer"></div>
+    <button id="btnExport">Save to file…</button>
+  </div>
+  <div class="scroll"><table><thead><tr><th style="width:60%">Setting</th><th>Value</th></tr></thead><tbody id="allTbl"><tr><td colspan="2"><div class="empty">Press “Read from printer”.</div></td></tr></tbody></table></div>
+</section>
+
+<!-- CONSOLE -->
+<section class="view" id="v-console">
+  <h2>Command console</h2>
+  <p class="sub">Send Fingerprint commands straight to the printer and see the raw reply. For advanced troubleshooting.</p>
+  <div class="console">
+    <div class="term" id="term"><span class="n">Ready. Commands are sent over the USB printer channel.
+Tip: output only comes back for commands that write to the USB port, e.g.  PRINT #9, VERSION$(0)  (the app opens #9 for you).</span>
+</div>
+    <div class="quick">
+      <button data-q='PRINT #9, VERSION$(0)'>Firmware</button>
+      <button data-q='PRINT #9, BATTERY$(0);" ";BATTERY$(1);" ";BATTERY$(2)'>Battery</button>
+      <button data-q='SETUP WRITE "Communications","usb1:"' data-w="6000">Dump Communications</button>
+      <button data-q='SETUP WRITE "usb1:"' data-w="8000">Dump everything</button>
+      <button data-q='RUN "su -p pass itadmin"'>Login itadmin</button>
+      <button data-q='PRINT #9, SYSHEALTH$'>Health</button>
+      <button data-q='OPEN "usb1:" FOR OUTPUT AS #9'>Re‑open #9</button>
+    </div>
+    <div class="row">
+      <select id="cMode" title="How the text is sent"><option value="fp">Fingerprint line (+CR/LF)</option><option value="esc">Raw with \x escapes</option></select>
+      <input type="text" id="cIn" placeholder='Type a command, e.g. PRINT #9, VERSION$(0)' style="font-family:var(--mono)">
+      <input type="number" id="cWait" value="2500" min="200" step="100" style="width:90px" title="Wait for reply (ms)">
+      <button class="primary" id="cSend">Send</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOG -->
+<section class="view" id="v-log">
+  <div class="toolbar"><div><h2>Activity log</h2><p class="sub" style="margin:0" id="logPath">Every byte exchanged with the printer (passwords are masked).</p></div><div class="spacer"></div><label class="check"><input type="checkbox" id="logIO" checked> Show raw traffic</label><button id="btnLogClear">Clear view</button></div>
+  <div class="term log" id="logView"></div>
+</section>
+</div>
+
+<div class="modal" id="editModal"><div class="box">
+  <h3>Change setting</h3>
+  <div class="muted mono" id="edPath" style="margin-bottom:12px;word-break:break-all"></div>
+  <div class="form" style="grid-template-columns:110px 1fr">
+    <label>Current</label><div class="mono" id="edCur"></div>
+    <label>New value</label><input type="text" id="edVal">
+    <label>Login first</label><label class="check"><input type="checkbox" id="edLogin" checked> as itadmin (uses the password from Wi‑Fi setup)</label>
+  </div>
+  <div class="row" style="justify-content:flex-end;margin-top:16px"><button id="edCancel">Cancel</button><button class="primary" id="edSave">Save to printer</button></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let seq=1; const pend={};
+window.__done=(id,ok,data)=>{const p=pend[id]; if(!p)return; delete pend[id]; ok?p.res(data):p.rej(new Error(data));};
+function call(method,args={}){return new Promise((res,rej)=>{const id=seq++;pend[id]={res,rej};window.rpc(id,method,args).catch(e=>{delete pend[id];rej(e)});});}
+function toast(msg,kind=''){const d=document.createElement('div');d.className='toast '+kind;d.textContent=msg;$('#toast').append(d);setTimeout(()=>d.remove(),kind==='bad'?9000:4500);}
+
+const state={connected:false,devices:[],status:null,timer:null,busy:false,dump:[]};
+
+// ---- navigation
+$$('nav button[data-v]').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('section.view').forEach(s=>s.classList.remove('active'));$('#v-'+b.dataset.v).classList.add('active');});
+$$('.eye').forEach(b=>b.onclick=()=>{const i=document.getElementById(b.dataset.for);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Show':'Hide';});
+
+// ---- connection
+function setPill(kind,text){const p=$('#connPill');p.className='pill '+kind;$('#connText').textContent=text;}
+async function scan(){
+  setPill(state.connected?'on':'busy',state.connected?$('#connText').textContent:'Searching…');
+  try{
+    const list=await call('discover'); state.devices=list||[];
+    const sel=$('#devSel'); sel.innerHTML='';
+    if(!state.devices.length){sel.innerHTML='<option value="">No printer found on USB</option>'; if(!state.connected)setPill(state.reconnect?'busy':'err',state.reconnect?'Waiting for printer to come back…':'No printer found');return;}
+    state.devices.forEach(d=>{const o=document.createElement('option');o.value=d.path;
+      o.textContent=(d.kind==='usbprint'?'USB · ':'COM · ')+(d.model||d.name)+(d.serial?'  ·  S/N '+d.serial:'')+(d.kind==='com'?'  (virtual COM)':'');sel.append(o);});
+    if(!state.connected&&!state.reconnect)setPill('','Printer found – not connected');
+  }catch(e){setPill('err','Search failed');toast(e.message,'bad');}
+}
+async function connect(){
+  if(state.connecting)return; state.connecting=true;
+  try{ await connectInner(); } finally{ state.connecting=false; }
+}
+async function connectInner(){
+  if(state.connected){await call('disconnect');onDisconnected();state.userOff=true;setPill('','Disconnected');return;}
+  state.userOff=false;
+  const path=$('#devSel').value; if(!path){toast('No printer selected','bad');return;}
+  setPill('busy','Connecting…'); $('#btnConnect').disabled=true;
+  try{
+    const info=await call('connect',{path});
+    afterConnect(info);
+    if(!info.answered&&!info.mode){ $('#btnConnect').disabled=false; state.connecting=false; await forceConnect(true); }
+  }catch(e){setPill('err','Connection failed');toast(e.message,'bad'); $('#btnConnect').disabled=false; state.connecting=false; await forceConnect(true);}
+  finally{$('#btnConnect').disabled=false;}
+}
+function afterConnect(info){
+  state.connected=true; state.info=info; state.failCount=0;
+  $('#btnConnect').textContent='Disconnect'; $('#btnConnect').classList.remove('primary');
+  setPill(info.answered?'on':'err',(info.device.model||'Printer')+(info.answered?' connected':(info.mode?' locked in '+info.mode:' not answering – retrying…')));
+  if(!info.answered&&info.mode){ $('#dashNote').innerHTML=langHelp(info); }
+  else if(info.answered){ $('#dashNote').innerHTML=''; toast('Connected to '+(info.device.model||'printer'),'ok');
+    call('login',{user:$('#wUser').value,password:$('#wAdminPass').value}).catch(()=>{}).then(()=>setTimeout(loadBattery,1500)); }
+  refresh(); schedule();
+}
+// ---- force connect: keeps trying every USB route until the printer answers
+async function forceConnect(auto){
+  if(state.forcing){ try{await call('forceStop');}catch{} return; }
+  state.forcing=true; state.userOff=false; clearTimeout(state.timer); state.forceLines=[];
+  const b=$('#btnForce'); b.textContent='Stop'; b.classList.add('primary');
+  setPill('busy',auto?'Not answering – forcing the connection…':'Forcing the connection…');
+  go('dash');
+  $('#dashNote').innerHTML=`<div class="note"><b><span class="spin"></span> Force connect is running</b> – re-scanning USB, re-opening both USB channels, clearing stuck jobs and nudging the printer back to Fingerprint, over and over until it answers (up to 2 minutes). Leave the printer switched on.<div id="forceLog" class="mono" style="margin-top:8px;font-size:12px;max-height:220px;overflow:auto"></div></div>`;
+  try{
+    const info=await call('forceConnect',{seconds:120});
+    $('#btnConnect').disabled=false; afterConnect(info);
+    if(info.answered) toast('Printer connected','ok');
+  }catch(e){
+    state.lastForceFail=Date.now();
+    setPill('err','Printer not reachable');
+    const n=$('#dashNote .note'); if(n){ n.classList.add('bad'); n.querySelector('b').innerHTML='Force connect could not reach the printer'; }
+    toast(e.message,'bad');
+  }finally{ state.forcing=false; b.textContent='Force connect'; b.classList.remove('primary'); }
+}
+$('#btnForce').onclick=()=>forceConnect(false);
+function forceTrail(){
+  const L=state.forceLines||[]; if(!L.length)return '';
+  const col={ok:'var(--ok)',warn:'var(--warn)',err:'var(--bad)'};
+  return `<details style="margin-top:10px"><summary style="cursor:pointer"><b>What Force connect tried</b> (${L.length} steps)</summary><div class="mono" style="font-size:12px;margin-top:6px">${L.map(p=>`<div style="color:${col[p.level]||'inherit'}">${esc(p.t+'  '+p.msg)}</div>`).join('')}</div></details>`;
+}
+function forceEvt(p){
+  (state.forceLines=state.forceLines||[]).push(p);
+  const box=$('#forceLog'); if(!box)return;
+  const col={ok:'var(--ok)',warn:'var(--warn)',err:'var(--bad)'}[p.level]||'inherit';
+  const d=document.createElement('div'); d.style.color=col; d.textContent=p.t+'  '+p.msg; box.append(d); box.scrollTop=box.scrollHeight;
+}
+function mediaHelp(h){
+  const l=(h||'').toLowerCase();
+  if(!(l.includes('media')||l.includes('paper')||l.includes('label')))return '';
+  return `<div class="note bad"><b>Red light: the printer says "${esc(h)}"</b> – it cannot find the labels.<br>
+  Go to <a href="#" onclick="go('diag');return false;">Diagnostics</a> and press <b>Run diagnostics</b>. Under <b>Media setup</b> use
+  <b>Set to labels with gaps</b> (if your roll has gaps between labels) or <b>Calibrate media</b>. The app tells you if the printer found the labels.</div>`;
+}
+function zebraLine(z){
+  if(!z||!z.ok) return '';
+  const bad=[]; if(z.paperOut)bad.push('<b>out of labels / cannot find the label gap</b>'); if(z.headOpen)bad.push('<b>cover (print head) open</b>');
+  if(z.paused)bad.push('<b>paused</b> – press the Media button once'); if(z.overTemp)bad.push('<b>print head too hot</b>'); if(z.underTemp)bad.push('<b>too cold</b>');
+  return `<div style="margin-top:8px"><b>Status read through Zebra mode:</b> ${bad.length?bad.join(', '):'no paper, cover or pause problem reported'}.</div>`;
+}
+function langHelp(info){
+  const nm={ZSim:'ZSim (Zebra ZPL)',DSim:'DSim (Datamax DPL)'}[info.mode]||info.mode;
+  return `<div class="note bad"><b>This printer is LOCKED to ${esc(nm)} mode.</b> Its Command Language setting is ${esc(info.mode)} (not Autosense), so it ignores every Fingerprint command – this app, PrintSet and the printer's own setup all need Fingerprint. The app already tried to switch it back automatically; that only works when the setting is Autosense.
+  ${zebraLine(info.zebra)}
+  <div style="margin-top:10px"><b>Unlock it once with the Media button</b> (uses about 5–8 labels):
+  <ol style="margin:6px 0 0 18px;padding:0">
+   <li>Load labels and click the cover shut. Turn the printer <b>off</b> and wait 5 seconds.</li>
+   <li>Press and <b>keep holding</b> the Media button, then press the power button. Keep holding Media.</li>
+   <li>When labels start to feed, <b>let go</b>. The printer now prints <b>one label per language</b>, a few seconds apart.</li>
+   <li>Read each label as it comes out. When the one that says <b>Autosense</b> prints, <b>tap Media once</b> right away. (If there is no Autosense label, tap on <b>Fingerprint</b>.) Do not tap on ZSim, DSim, IPL or CSim.</li>
+   <li>Wait for the green light. This app reconnects by itself.</li>
+  </ol></div>
+  ${forceTrail()}
+  <div class="muted" style="margin-top:8px">Missed the label? Just turn it off and repeat. Once the app is connected again it sets the printer to <b>Autosense</b> for you (Diagnostics → Printer command mode). Autosense keeps your Zebra‑format label printing working, and the app can always switch it back – tested with no buttons and no labels.</div></div>`;
+}
+function onDisconnectedMode(){ $('#modePill').style.display='none'; }
+function onDisconnected(){ onDisconnectedMode();state.connected=false;$('#btnConnect').textContent='Connect';$('#btnConnect').classList.add('primary');setPill('','Not connected');clearTimeout(state.timer);}
+$('#btnScan').onclick=scan; $('#btnConnect').onclick=connect;
+
+// ---- live status
+function kv(el,rows){el.innerHTML=rows.map(([k,v])=>`<div>${esc(k)}</div><div>${v===undefined||v===''?'<span class="muted">—</span>':esc(v)}</div>`).join('');}
+function schedule(){clearTimeout(state.timer); if(state.connected&&$('#autoRef').checked) state.timer=setTimeout(async()=>{await refresh();schedule();},+$('#refInt').value);}
+$('#btnReboot').onclick=async()=>{ if(!state.connected){toast('Connect to the printer first','bad');return;}
+  if(!confirm('Restart the printer now? It takes about 30 seconds; the app reconnects automatically.'))return;
+  try{await call('reboot'); onDisconnected(); state.reconnect=Date.now(); setPill('busy','Printer restarting…'); $('#dashNote').innerHTML='<div class="note"><span class="spin"></span> The printer is restarting. This page reconnects by itself in about 30–40 seconds.</div>'; toast('Printer is restarting – reconnecting automatically when it is back','ok');}catch(e){toast(e.message,'bad');}
+};
+$('#autoRef').onchange=schedule; $('#refInt').onchange=schedule; $('#btnRefresh').onclick=()=>refresh();
+function battPct(v){const n=parseFloat(v); if(isNaN(n))return null; // 2S Li-ion pack ~6.4V..8.4V
+  const p=Math.round((n-6.6)/(8.3-6.6)*100); return Math.max(0,Math.min(100,p));}
+async function refresh(){
+  if(!state.connected||state.busy||state.forcing)return; state.busy=true;
+  try{
+    const s=await call('status'); if(state.forcing)return; state.status=s; render(s); renderMode(s);
+    if(s.mode) $('#dashNote').innerHTML=langHelp({mode:s.mode,modeId:s.modeId,zebra:s.zebra});
+    $('#lastUpd').textContent='Updated '+s.time;
+    if(s.error&&!s.mode){ state.failCount=(state.failCount||0)+1; setPill('err','Not answering – retrying… ('+state.failCount+')');
+      if(state.failCount>=4&&!state.forcing){ state.busy=false; forceConnect(true); return; } }
+    else if(s.error){setPill('err','Locked in '+s.mode);} else {state.failCount=0; setPill('on',(state.info?.device.model||'Printer')+' connected'); $('#dashNote').innerHTML=mediaHelp(s.health);}
+  }catch(e){setPill('err','Error');$('#lastUpd').textContent=e.message;}
+  finally{state.busy=false;}
+}
+function sigPct(dbm){const n=parseFloat(dbm); if(isNaN(n))return 0; return Math.max(0,Math.min(100,Math.round((n+90)*2.5)));}
+function chan(freq){const f=parseFloat(freq); if(!f)return ''; if(f>=2412&&f<=2484)return f===2484?14:Math.round((f-2407)/5); if(f>=5000)return Math.round((f-5000)/5); return '';}
+function render(s){
+  const d=state.info?.device||{};
+  kv($('#kvPrinter'),[['Model',d.model||d.name],['Serial number',s.serial||d.serial],['System name',s.systemName],['Firmware',s.fwVersion||s.firmware],['Command mode',modeInfo(s.activeLang)?.name||s.activeLang],['Mode setting',modeInfo(s.langSetting)?.name||s.langSetting],['Health',s.health],['Connected via',d.kind==='usbprint'?'USB (printer class)':'USB virtual COM']]);
+  const w=s.wlanMap||{}; const g=k=>w[k];
+  kv($('#kvWifi'),[
+    ['Network (SSID)',g('General,Network Name (SSID)')],
+    ['Security',[g('Security,Security Type'),g('Security,Association')].filter(Boolean).join(' · ')],
+    ['IP assignment',g('Network,IPv4,IP Assignment Method')],
+    ...(g('Network,IPv4,IP Assignment Method')==='Manual'?[['Static IP',g('Network,IPv4,IP Address')],['Subnet mask',g('Network,IPv4,Subnet Mask')],['Gateway',g('Network,IPv4,Default Router')]]:[]),
+    ['Band',g('General,Band')],
+    ['Power mode',g('General,Power Mode')],
+    ['Wi‑Fi radio',s.radio==='Enable'?'On':s.radio==='Disable'?'Off':s.radio],
+  ]);
+  if(!s.dumpOk&&s.answering) $('#kvWifi').insertAdjacentHTML('beforeend','<div></div><div class="muted">Wi‑Fi section not reported (printer may have no WLAN radio).</div>');
+  const L=s.iface;
+  if(L){
+    const up=L.link==='Connected';
+    $('#linkBadge').innerHTML=up?'<span class="badge ok">CONNECTED</span>':(s.radio==='Disable'?'<span class="badge bad">RADIO OFF</span>':'<span class="badge warn">NOT CONNECTED</span>');
+    const p=sigPct(L.signal);
+    $('#sig').innerHTML=up?`<div style="display:flex;align-items:flex-end;gap:12px;margin-bottom:10px"><div class="big">${esc(L.signal||'')}</div><div style="flex:1"><div class="bar"><i style="width:${p}%;background:${p<35?'var(--bad)':p<60?'var(--warn)':'var(--ok)'}"></i></div><div class="muted" style="font-size:12px;margin-top:3px">signal ${p}%</div></div></div>`:'';
+    kv($('#kvLive'),[
+      ['Joined network',L.ssid||(up?'':'—')],
+      ['IP address',L.ip||'none'],
+      ['Gateway',L.gw],['DNS',L.dns],
+      ['Channel',L.freq?`${chan(L.freq)} (${L.freq} MHz)`:''],
+      ['Speed',L.txrate],
+      ['Access point',L.bssid],
+      ['Wi‑Fi MAC',(L.mac||'').toUpperCase()],
+      ['Interface',L.oper],
+    ]);
+  }else{
+    $('#linkBadge').innerHTML='<span class="badge">UNKNOWN</span>'; $('#sig').innerHTML='';
+    kv($('#kvLive'),[['Status','Live link data not available – log in as itadmin (Wi‑Fi setup) and refresh.']]);
+  }
+  const gauge=state.bat&&state.bat.capacity>=0; const pct=gauge?state.bat.capacity:battPct(s.battVolts);
+  const bs=(s.battState||'').toLowerCase(); const cls=bs.includes('full')||bs.includes('good')?'ok':bs.includes('low')||bs.includes('deplet')?'bad':'warn';
+  $('#pwr').innerHTML=`<div class="big">${s.battVolts?esc(s.battVolts)+' V':'—'}</div>${pct!==null?`<div class="bar"><i style="width:${pct}%;background:${pct<20?'var(--bad)':pct<45?'var(--warn)':'var(--ok)'}"></i></div><div class="muted" style="font-size:12px;margin-top:3px">${gauge?pct+'% charge (battery gauge)':'≈ '+pct+'% charge (estimated from voltage)'}</div>`:''}
+   <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">${s.battState?`<span class="badge ${cls}" title="Charge level reported by the printer">Charge level: ${esc(s.battState.replace(/^battery\s*/i,''))}</span>`:''}${s.charging?`<span class="badge">${esc(s.charging)}</span>`:''}</div>`;
+  const rows=s.wlan||[]; $('#wlanCount').textContent=rows.length;
+  $('#wlanTbl').innerHTML=rows.length?rows.map(r=>`<tr><td class="path">${esc(r.path.replace('Communications,Wireless 802.11,',''))}</td><td class="val">${esc(r.value)}</td></tr>`).join(''):'<tr><td colspan="2" class="muted">No data yet.</td></tr>';
+}
+
+// ---- wifi form
+function syncForm(){
+  const sec=$('#wSec').value, psk=sec==='Pre-Shared Key', wep=sec==='WEP (static)';
+  ['#lAssoc','#wAssoc'].forEach(s=>$(s).style.display=(psk||wep)?'':'none');
+  $('#wAssoc').innerHTML=wep?'<option>Open/WEP</option><option>Shared/WEP</option>':'<option>WPA2/AES</option><option>WPA/WPA2 Mixed</option><option>WPA/TKIP</option>';
+  ['#lPsk','#rPsk','#lKeep','#rKeep','#lReveal','#rReveal'].forEach(s=>$(s).style.display=psk?'':'none');
+  ['#lWep','#wWep'].forEach(s=>$(s).style.display=wep?'':'none');
+  $('#wPsk').disabled=$('#wKeep').checked;
+}
+['#wSec','#wKeep'].forEach(s=>$(s).onchange=syncForm); syncForm();
+function setSel(sel,val){if(!val)return; const s=$(sel); if(![...s.options].some(o=>o.value===val||o.text===val)){const o=document.createElement('option');o.text=val;s.append(o);} s.value=val;}
+async function loadWifi(){
+  if(!state.connected){toast('Connect to the printer first','bad');return;}
+  await refresh(); const w=state.status?.wlanMap; if(!w){toast('Could not read Wi‑Fi settings','bad');return;}
+  $('#wSsid').value=w['General,Network Name (SSID)']||'';
+  $('#wHidden').checked=(w['General,Hidden SSID']||'').toLowerCase()==='enable';
+  const band=w['General,Band']; if(band) setSel('#wBand',band);
+  const pm=w['General,Power Mode']; if(pm) setSel('#wPower',pm);
+  const st=w['Security,Security Type']; if(st){const m=[...$('#wSec').options].find(o=>o.text.toLowerCase()===st.toLowerCase()); if(m)$('#wSec').value=m.value; else setSel('#wSec',st);}
+  syncForm();
+  const as=w['Security,Association']; if(as) setSel('#wAssoc',as);
+  $('#wKeep').checked=(st||'').toLowerCase()==='pre-shared key'; $('#wPsk').value=''; syncForm();
+  $('#wRadio').value=state.status?.radio==='Disable'?'Disable':'Enable';
+  $('#wifiNote').className='note'; $('#wifiNote').innerHTML='Loaded the printer’s current Wi‑Fi settings. Change what you need and press <b>Apply to printer</b>.';
+}
+$('#btnWifiLoad').onclick=loadWifi;
+$('#btnApply').onclick=async()=>{
+  if(!state.connected){toast('Connect to the printer first','bad');return;}
+  const cfg={user:$('#wUser').value,adminPass:$('#wAdminPass').value,ssid:$('#wSsid').value.trim(),hidden:$('#wHidden').checked,band:$('#wBand').value,powerMode:$('#wPower').value,
+    security:$('#wSec').value,association:$('#wAssoc').value,psk:$('#wPsk').value,keepPsk:$('#wKeep').checked,wepKey:$('#wWep').value.trim(),
+    radio:$('#wRadio').value,ipMethod:'',reboot:$('#wReboot').checked,networkType:'Infrastructure'};
+  $('#btnApply').disabled=true; $('#applySpin').innerHTML='<span class="spin"></span> Writing to printer…'; clearTimeout(state.timer);
+  try{
+    const r=await call('applyWifi',cfg);
+    const rows=r.steps.map(s=>`<tr><td class="path">${esc(s.setting)}</td><td class="val">${esc(s.wanted)}</td><td class="val">${esc(s.got)}</td><td>${s.ok?'<span class="badge ok">OK</span>':'<span class="badge bad">Mismatch</span>'}</td></tr>`).join('');
+    $('#applyRes').innerHTML=`<div class="note ${r.ok?'':'bad'}">${r.ok?'All settings were written and verified by reading them back.':'Some values did not read back as expected – see the table. The printer may use a different spelling for that option.'}${r.rebooted?' The printer is restarting now – wait about 30 seconds, then press <b>Rescan</b> and <b>Connect</b> to watch it join the network.':''}</div>
+      ${r.ok&&!r.rebooted?'<div class="toolbar"><button id="btnCfgAfter">Print configuration label</button></div>':''}<div class="card"><table><thead><tr><th>Setting</th><th>Sent</th><th>Printer now reports</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    toast(r.ok?'Wi‑Fi settings saved':'Saved with warnings',r.ok?'ok':'bad');
+    const ca=$('#btnCfgAfter'); if(ca) ca.onclick=()=>printCfg(ca);
+    if(r.rebooted){onDisconnected(); state.reconnect=Date.now(); setTimeout(scan,5000); $('#dashNote').innerHTML='<div class="note"><span class="spin"></span> The printer is restarting with the new Wi‑Fi settings. This app reconnects by itself in about 30–40 seconds; then watch <b>Live Wi‑Fi connection</b> turn to CONNECTED and show its IP address.</div>';}
+  }catch(e){$('#applyRes').innerHTML=`<div class="note bad">${esc(e.message)}</div>`;toast(e.message,'bad');}
+  finally{$('#btnApply').disabled=false;$('#applySpin').innerHTML='';schedule();}
+};
+
+// ---- network picker
+function bars(p){const n=p>=75?4:p>=50?3:p>=25?2:p>0?1:0;return `<span class="bars">${[6,9,12,16].map((h,i)=>`<i class="${i<n?'on':''}" style="height:${h}px"></i>`).join('')}</span>`;}
+let nets=[];
+async function scanNets(){
+  if(!state.connected){toast('Connect to the printer first','bad');return;}
+  const b=$('#btnScanNet'); b.disabled=true; b.innerHTML='<span class="spin"></span> Scanning…';
+  const L=$('#netList'); L.classList.add('show'); L.innerHTML='<div class="empty"><span class="spin"></span> Looking for wireless networks (about 5 seconds)…</div>';
+  try{
+    const r=await call('scanWifi',{}); nets=r.networks||[];
+    if(!nets.length){L.innerHTML='<div class="empty">No networks found. Move closer to the access point and scan again.</div>';}
+    else{
+      L.innerHTML='<div class="nethead"><span></span><span>Network</span><span>Signal at printer</span><span>Band</span><span>Security</span></div>'+nets.map((n,i)=>{
+        const sig=n.byPrinter?`${bars(n.signalPct)} <span class="sm">${n.signalDbm?n.signalDbm+' dBm':n.signalPct+'%'}</span>`:`<span class="sm">not heard</span>`;
+        const sub=!n.supported?esc(n.note):(!n.byPrinter?'Only this PC hears it – the printer may be out of range or set to a different band':(n.aps>1?n.aps+' access points':''));
+        return `<div class="net ${n.supported?'':'dis'}" data-i="${i}"><span>${n.security==='None'?'🔓':'🔒'}</span><span><div class="nm">${esc(n.ssid)}</div><div class="sm">${sub}</div></span><span>${sig}</span><span class="sm">${esc(n.bands||'—')}${n.channel?' · ch '+n.channel:''}</span><span class="sm">${esc(n.secLabel)}</span></div>`;}).join('');
+      $$('#netList .net').forEach(d=>d.onclick=()=>pickNet(+d.dataset.i,d));
+    }
+    const parts=[]; if(r.printerOk)parts.push('printer'); if(r.pcOk)parts.push('this PC');
+    $('#scanHint').innerHTML=`Found ${nets.length} network(s) using the ${parts.join(' and ')}.`+(r.printerOk?'':' <span style="color:var(--warn)">Printer scan unavailable: '+esc(r.printerError)+'</span>')+(r.pcOk?'':' <span class="muted">(PC scan: '+esc(r.pcError)+')</span>')+(r.printerBand?` The printer is currently set to listen on <b>${esc(r.printerBand)}</b>.`:'');
+  }catch(e){L.innerHTML=`<div class="empty" style="color:var(--bad)">${esc(e.message)}</div>`;}
+  finally{b.disabled=false;b.textContent='Find networks';}
+}
+function pickNet(i,el){
+  const n=nets[i]; if(!n.supported){toast(n.note||'This network type is not supported by the printer','bad');return;}
+  $$('#netList .net').forEach(x=>x.classList.remove('sel')); el.classList.add('sel');
+  $('#wSsid').value=n.ssid;
+  $('#wSec').value=n.security; syncForm();
+  if(n.association) setSel('#wAssoc',n.association);
+  const b=n.bands||''; if(b==='5 GHz') $('#wBand').value='5 GHz'; else if(b.includes('2.4')) $('#wBand').value='2.4 GHz';
+  $('#wKeep').checked=false; syncForm();
+  if(n.security==='Pre-Shared Key'){ $('#wPsk').value=''; $('#wPsk').focus(); toast('Selected “'+n.ssid+'” – now type its Wi‑Fi password','ok'); }
+  else if(n.security==='WEP (static)'){ $('#wWep').focus(); }
+  else toast('Selected open network “'+n.ssid+'” – no password needed','ok');
+}
+$('#btnScanNet').onclick=scanNets;
+
+// ---- configuration label
+async function printCfg(btn){
+  if(!state.connected){toast('Connect to the printer first','bad');return;}
+  const old=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span> Printing…';
+  try{const r=await call('printConfig'); toast(r||'Configuration label sent to the printer','ok');}
+  catch(e){toast(e.message,'bad');}
+  finally{btn.disabled=false;btn.textContent=old;}
+}
+$('#btnCfgLabel').onclick=()=>printCfg($('#btnCfgLabel'));
+
+// ---- printer command mode
+const MODES={
+  'fingerprint':{name:'Fingerprint',kind:'native',desc:'Honeywell native language – everything in this app works.'},
+  'direct protocol':{name:'Direct Protocol',kind:'native',desc:'Honeywell native language used by most label software – everything in this app works.'},
+  'autosense':{name:'Autosense',kind:'auto',desc:'Switches to the language of each incoming print job (Direct Protocol, Zebra ZPL or Datamax DPL). A Zebra job can leave it stuck in ZSim, which locks this app out.'},
+  'zsim':{name:'ZSim – Zebra ZPL emulation',kind:'emu',desc:'Understands Zebra (ZPL) print jobs only. This app cannot read or change settings in this mode.'},
+  'dsim':{name:'DSim – Datamax DPL emulation',kind:'emu',desc:'Understands Datamax (DPL) print jobs only. This app cannot read or change settings in this mode.'},
+  'dpl':{name:'DPL – Datamax emulation',kind:'emu',desc:'Understands Datamax (DPL) print jobs only. This app cannot read or change settings in this mode.'},
+  'ipl':{name:'IPL – Intermec emulation',kind:'emu',desc:'Understands Intermec IPL print jobs only. This app cannot read or change settings in this mode.'},
+  'csim':{name:'CSim – CPCL emulation',kind:'emu',desc:'Understands CPCL (Zebra mobile) print jobs only. This app cannot read or change settings in this mode.'},
+};
+function modeInfo(v){ if(!v) return null; const k=v.toLowerCase().trim(); return MODES[k]||Object.entries(MODES).find(([kk])=>k.startsWith(kk))?.[1]||{name:v,kind:'other',desc:''}; }
+function renderMode(s){
+  const p=$('#modePill'); if(!state.connected){p.style.display='none';return;}
+  p.style.display='';
+  let txt, cls;
+  if(s&&s.mode){ txt='Locked: '+(modeInfo(s.mode)?.name||s.mode); cls='err'; }
+  else if(s&&s.answering){
+    const act=modeInfo(s.activeLang), set=modeInfo(s.langSetting);
+    if(set&&set.kind==='auto') { txt='Mode: Autosense → '+(act?.name||s.activeLang||'?'); cls='busy'; }
+    else { txt='Mode: '+(act?.name||s.activeLang||set?.name||'?'); cls=(act?.kind==='native')?'on':'busy'; }
+  } else { txt='Mode: unknown'; cls=''; }
+  p.className='pill '+cls; $('#modeText').textContent=txt;
+  p.title=s&&s.answering?`Running now: ${s.activeLang||'?'}   ·   Saved setting: ${s.langSetting||'?'}`:(s&&s.mode?`The printer answered as ${s.mode} (${s.modeId}). Switch it to Fingerprint with the Media button – see Live status.`:'');
+  // diagnostics mode card
+  const rows=[];
+  if(s&&s.mode){ rows.push(['Running now',(modeInfo(s.mode)?.name||s.mode)+' (detected)']); rows.push(['What it means',modeInfo(s.mode)?.desc||'']); rows.push(['How to fix','Use the Media‑button steps on Live status to choose Fingerprint.']); }
+  else if(s&&s.answering){
+    rows.push(['Running now',modeInfo(s.activeLang)?.name||s.activeLang]);
+    rows.push(['Saved setting',modeInfo(s.langSetting)?.name||s.langSetting]);
+    rows.push(['What it means',(modeInfo(s.langSetting)?.kind==='auto'?modeInfo('autosense').desc:modeInfo(s.activeLang)?.desc)||'']);
+    if(s.langSetting){ const o=[...$('#langSel').options].find(o=>o.value.toLowerCase()===s.langSetting.toLowerCase()); if(o&&!state.langTouched) $("#langSel").value=o.value; }
+  }
+  if(rows.length) kv($('#kvMode'),rows);
+}
+$('#langSel').onchange=()=>{ state.langTouched=true; const m=modeInfo($('#langSel').value); $('#langHint').innerHTML=m?.kind==='emu'?`<span style="color:var(--warn)">Warning:</span> this LOCKS the printer to ${esc(m.name)}. The app can then only read basic status, and getting back needs the Media-button routine. Choose <b>Autosense</b> instead – it prints your ${esc(m.name)} jobs AND keeps this app working.`:esc(m?.desc||''); };
+$('#btnLang').onclick=async()=>{
+  if(!state.connected||!state.status?.answering){toast('The printer must be connected and answering to change its mode','bad');return;}
+  const lang=$('#langSel').value, m=modeInfo(lang);
+  if(!confirm(`Change the printer's command mode to ${m?.name||lang} and restart it?`+(m?.kind==='emu'?`\n\nAfter the restart this app will NOT be able to talk to the printer until you switch it back with the Media button.`:''))) return;
+  const b=$('#btnLang'); b.disabled=true; b.innerHTML='<span class="spin"></span> Changing…';
+  try{ const msg=await call('setLanguage',{lang,reboot:'true'}); toast(msg,'ok'); onDisconnected(); state.reconnect=Date.now(); setPill('busy','Printer restarting…'); }
+  catch(e){toast(e.message,'bad');} finally{b.disabled=false;b.textContent='Change mode and restart printer'; state.langTouched=false;}
+};
+
+// ---- generic page links
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(!g)return; e.preventDefault(); go(g.dataset.go);});
+function go(v){const b=document.querySelector(`nav button[data-v="${v}"]`); if(b) b.click();}
+
+// ---- battery health
+async function loadBattery(){
+  if(!state.connected) return;
+  try{
+    const b=await call('battery'); state.bat=b; const A=b.assessment;
+    const lv={ok:'ok',warn:'warn',fail:'bad',info:''};
+    if(A){
+      $('#batBadge').innerHTML=`<span class="badge ${lv[A.safetyLevel]}">${esc(A.safety.toUpperCase())}</span> <span class="badge ${lv[A.replaceLevel]}">REPLACEMENT: ${esc(A.replace.split(' - ')[0].toUpperCase())}</span>`;
+      const rows=[];
+      rows.push(['Safety',A.safety+(A.safetyWhy&&A.safetyWhy.length?' – '+A.safetyWhy.join(' '):'')]);
+      rows.push(['Replacement',A.replace+' – '+A.replaceWhy]);
+      rows.push(['Replacement threshold',`${80}% of original capacity, or 500 cycles (Honeywell red band) – whichever comes first. Retire below 60%.`]);
+      if(b.healthPct>=0) rows.push(['Capacity vs new',`${b.healthPct}%  (${b.fullMah} of ${b.designMah} mAh)${b.errMargin>0?'  ±'+b.errMargin+'% gauge accuracy':''}`]);
+      if(b.cycles>=0) rows.push(['Charge cycles',`${b.cycles}  ·  Honeywell health LED: ${A.honeywellLed||'—'}${A.cyclesToAmber>0?`  ·  amber in ${A.cyclesToAmber}, red in ${A.cyclesToRed} cycles`:''}`]);
+      if(A.wearPerCycle>0) rows.push(['Wear rate',`${A.wearPerCycle}% capacity per cycle (includes ageing)`+(A.cyclesTo60>0?`  ·  about ${A.cyclesTo60} more cycles to the 60% retire level`:'')+(A.cyclesTo80>0?`  ·  about ${A.cyclesTo80} cycles to 80%`:'')]);
+      if(b.ageMonths>=0) rows.push(['Age',`${Math.floor(b.ageMonths/12)} yr ${b.ageMonths%12} mo  (made ${b.mfgDate})`]);
+      if(b.capacity>=0) rows.push(['Charge level',b.capacity+'%'+(A.runtimeNote?'  ·  '+A.runtimeNote:'')]);
+      if(b.tempC>-100) rows.push(['Temperature',b.tempC.toFixed(1)+' °C']);
+      rows.push(['Status',`${b.status||b.fpCharge||'—'}${b.currentMa?`  ·  ${b.currentMa>0?'+':''}${b.currentMa} mA`:''}`]);
+      if(b.model||b.maker) rows.push(['Pack',[b.maker,b.model,b.serial?'S/N '+b.serial:''].filter(Boolean).join('  ·  ')]);
+      kv($('#kvBat'),rows);
+      const icon={ok:'✓',warn:'!',fail:'✕',info:'i'};
+      $('#kvBat').insertAdjacentHTML('afterend',`<div id="batChecks" style="margin-top:12px"><div class="dgroup" style="margin-top:6px">Safety checks</div>${(A.checks||[]).map(c=>`<div class="diag" style="padding:7px 0;grid-template-columns:22px 1fr auto"><span class="ic ${c.status}" style="width:18px;height:18px;font-size:11px">${icon[c.status]}</span><div><div class="t" style="font-size:13px">${esc(c.name)}: <span class="mono" style="font-weight:400">${esc(c.value)}</span></div><div class="d" style="font-size:12px">Limit: ${esc(c.limit)}</div></div><span></span></div>`).join('')}<div class="note warn" style="margin:10px 0 0;font-size:12.5px">${esc(A.physical)}</div></div>`);
+      const old=document.querySelectorAll('#batChecks'); if(old.length>1) old[0].remove();
+    }else{
+      const cls={'Good':'ok','Fair':'warn','Replace soon':'warn','Replace':'bad'}[b.rating]||'';
+      $('#batBadge').innerHTML=`<span class="badge ${cls}">HEALTH: ${esc(b.rating.toUpperCase())}</span>`;
+      kv($('#kvBat'),[['Assessment',b.advice||'—']]);
+    }
+  }catch(e){}
+}
+
+// ---- IP page
+const ipEdited={mask:false,gw:false};
+function ipMode(){return $('#ipStatic').checked?'Manual':'DHCP';}
+function syncIp(){ $$('.ips').forEach(e=>e.style.display=ipMode()==='Manual'?'':'none'); }
+$('#ipDhcp').onchange=syncIp; $('#ipStatic').onchange=()=>{syncIp(); ipSuggest();};
+['#ipUser','#ipPass'].forEach((id,i)=>$(id).oninput=$(id).onchange=()=>{ (i?$('#wAdminPass'):$('#wUser')).value=$(id).value; });
+['#wUser','#wAdminPass'].forEach((id,i)=>$(id).oninput=$(id).onchange=()=>{ (i?$('#ipPass'):$('#ipUser')).value=$(id).value; });
+function ip4(s){const m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec((s||'').trim()); if(!m)return null; const a=m.slice(1).map(Number); return a.every(x=>x<=255)?a:null;}
+function toInt(a){return ((a[0]<<24)>>>0)+(a[1]<<16)+(a[2]<<8)+a[3];}
+function ipProblems(){
+  const ip=ip4($('#ipAddr').value), mk=ip4($('#ipMask').value), gwS=$('#ipGw').value.trim(), gw=ip4(gwS), p=[];
+  if(!$('#ipAddr').value.trim()) return p;
+  if(!ip){p.push('The IP address is not valid (use four numbers 0–255, e.g. 192.168.1.50).');return p;}
+  if(!mk){p.push('The subnet mask is not valid (e.g. 255.255.255.0).');return p;}
+  const m=toInt(mk), inv=(~m)>>>0; if(((inv+1)&inv)!==0||m===0){p.push('The subnet mask is not a valid mask.');return p;}
+  const i=toInt(ip), net=(i&m)>>>0, bc=(net|inv)>>>0;
+  if(ip[0]===0||ip[0]===127||ip[0]>=224||(ip[0]===169&&ip[1]===254)) p.push('That address cannot be used for a device.');
+  if(i===net) p.push('That is the network address – the last number cannot be the first in the range.');
+  if(i===bc) p.push('That is the broadcast address – pick a lower last number.');
+  if(gwS){ if(!gw) p.push('The gateway is not a valid address.'); else if(((toInt(gw)&m)>>>0)!==net) p.push('The gateway is not on the same network as the IP address.'); else if(toInt(gw)===i) p.push('The gateway cannot be the printer’s own address.'); }
+  return p;
+}
+function showIpProblems(){const p=ipProblems(); $('#ipProblems').innerHTML=p.length?`<div class="note bad" style="margin:0">${p.map(esc).join('<br>')}</div>`:''; return p;}
+let sugT=null;
+function ipSuggest(){
+  clearTimeout(sugT); showIpProblems();
+  const ip=ip4($('#ipAddr').value); if(!ip){$('#ipHint').textContent='';return;}
+  sugT=setTimeout(async()=>{
+    try{
+      const r=await call('suggestNet',{ip:$('#ipAddr').value.trim()});
+      // keep existing mask/gateway only if the user typed them, or if they still fit the new address
+      const ipA=ip4($('#ipAddr').value), mkA=ip4($('#ipMask').value), gwA=ip4($('#ipGw').value);
+      const fits=ipA&&mkA&&gwA&&(((toInt(ipA)&toInt(mkA))>>>0)===((toInt(gwA)&toInt(mkA))>>>0));
+      if(!ipEdited.mask&&!(fits&&state.ipFromPrinter)||!$('#ipMask').value) $('#ipMask').value=r.mask||'';
+      if(!ipEdited.gw&&!(fits&&state.ipFromPrinter)||!$('#ipGw').value) $('#ipGw').value=r.gateway||'';
+      $('#ipHint').innerHTML=r.source==='pc'?`✓ This address is on your PC’s <b>${esc(r.adapter)}</b> network (${esc(r.network)}) – subnet mask and gateway were copied from it.`:`This address is not on any network this PC is connected to, so the standard layout was used: mask 255.255.255.0 with the router at <b>${esc(r.gateway)}</b>. Change them if your network differs.`;
+      showIpProblems();
+    }catch(e){}
+  },350);
+}
+$('#ipAddr').oninput=ipSuggest;
+$('#ipMask').oninput=()=>{ipEdited.mask=true;showIpProblems();};
+$('#ipGw').oninput=()=>{ipEdited.gw=true;showIpProblems();};
+async function loadIpPage(){
+  try{
+    const nets=await call('pcNetworks');
+    $('#pcNets').innerHTML=nets&&nets.length?nets.map(n=>`<div style="margin-bottom:8px"><b>${esc(n.name)}</b> <span class="muted">${esc(n.desc)}</span><div class="mono" style="font-size:12.5px">${esc(n.ip)} / ${esc(n.mask)} · gateway ${esc(n.gateway||'—')}</div></div>`).join(''):'This PC has no active IPv4 network.';
+  }catch(e){}
+  const w=state.status?.wlanMap; if(!w) return;
+  const L=state.status.iface||{};
+  kv($('#kvIpNow'),[['Assignment',w['Network,IPv4,IP Assignment Method']==='Manual'?'Static':'Automatic (DHCP)'],['Live address',L.ip||'none (not on Wi‑Fi)'],['Live gateway',L.gw],['Static IP stored',w['Network,IPv4,IP Address']],['Static mask stored',w['Network,IPv4,Subnet Mask']],['Static gateway stored',w['Network,IPv4,Default Router']],['Wi‑Fi MAC',(L.mac||'').toUpperCase()]]);
+  if(!state.ipLoaded){
+    state.ipLoaded=true;
+    const man=w['Network,IPv4,IP Assignment Method']==='Manual';
+    $('#ipStatic').checked=man; $('#ipDhcp').checked=!man;
+    const sip=w['Network,IPv4,IP Address']; if(sip&&sip!=='0.0.0.0'){ $('#ipAddr').value=sip; $('#ipMask').value=w['Network,IPv4,Subnet Mask']||''; $('#ipGw').value=w['Network,IPv4,Default Router']||''; ipEdited.mask=ipEdited.gw=false; state.ipFromPrinter=true; }
+    syncIp(); showIpProblems();
+  }
+}
+document.querySelector('nav button[data-v="ip"]').addEventListener('click',()=>{ if(state.connected){ refresh().then(loadIpPage);} else loadIpPage(); });
+$('#btnIpCheck').onclick=async()=>{
+  if(!ip4($('#ipAddr').value)){toast('Type a valid IP address first','bad');return;}
+  const b=$('#btnIpCheck'); b.disabled=true; b.innerHTML='<span class="spin"></span> Checking…';
+  try{const r=await call('checkIP',{ip:$('#ipAddr').value.trim()}); toast(r.message, r.inUse&&!r.isPrinter?'bad':(r.onPcNet?'ok':''));}
+  catch(e){toast(e.message,'bad');} finally{b.disabled=false;b.textContent='Check if free';}
+};
+$('#btnIpApply').onclick=async()=>{
+  if(!state.connected){toast('Connect to the printer first','bad');return;}
+  const method=ipMode();
+  if(method==='Manual'){ if(!$('#ipAddr').value.trim()){toast('Type the static IP address','bad');return;} if(showIpProblems().length){toast('Fix the address problems first','bad');return;} }
+  const cfg={user:$('#ipUser').value,adminPass:$('#ipPass').value,method,ip:$('#ipAddr').value.trim(),mask:$('#ipMask').value.trim(),gateway:$('#ipGw').value.trim(),reboot:$('#ipReboot').checked};
+  $('#btnIpApply').disabled=true; $('#ipSpin').innerHTML='<span class="spin"></span> Writing and verifying…'; clearTimeout(state.timer);
+  try{
+    const r=await call('applyIP',cfg);
+    const rows=r.steps.map(s=>`<tr><td class="path">${esc(s.setting.replace('Network,IPv4,',''))}</td><td class="val">${esc(s.wanted)}</td><td class="val">${esc(s.got)}</td><td>${s.ok?'<span class="badge ok">OK</span>':'<span class="badge bad">Mismatch</span>'}</td></tr>`).join('');
+    $('#ipRes').innerHTML=`<div class="note ${r.ok?'':'bad'}">${r.ok?'The printer stored the new address settings and they read back correctly.':'The printer did not keep every value – see the table. Try Apply once more; if it persists, run Diagnostics.'}${r.rebooted?' The printer is restarting – the app reconnects by itself in about 30–40 seconds.':''}</div><div class="card"><table><thead><tr><th>Setting</th><th>Sent</th><th>Printer now reports</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    toast(r.ok?'IP settings saved':'Saved with warnings',r.ok?'ok':'bad');
+    state.ipLoaded=false;
+    if(r.rebooted){onDisconnected(); state.reconnect=Date.now(); setTimeout(scan,5000);}
+  }catch(e){$('#ipRes').innerHTML=`<div class="note bad">${esc(e.message)}</div>`;toast(e.message,'bad');}
+  finally{$('#btnIpApply').disabled=false;$('#ipSpin').innerHTML='';schedule();}
+};
+
+// ---- diagnostics
+const icon={ok:'✓',warn:'!',fail:'✕',info:'i'};
+async function runDiag(){
+  if(!state.connected){toast('Connect to the printer first','bad');return;}
+  const b=$('#btnDiag'); b.disabled=true; b.innerHTML='<span class="spin"></span> Checking…'; clearTimeout(state.timer);
+  $('#diagList').innerHTML='<div class="empty"><span class="spin"></span> Running checks on the printer, battery, Wi‑Fi and network…</div>'; $('#diagSum').innerHTML='';
+  try{
+    const r=await call('diagnose'); let html='', grp='';
+    r.checks.forEach(c=>{
+      if(c.group!==grp){ if(grp) html+='</div>'; grp=c.group; html+=`<div class="dgroup">${esc(grp)}</div><div class="card" style="padding:0">`; }
+      const acts=(c.fixes||[]).map(f=>`<button class="primary" data-fix="${esc(f.id)}" data-confirm="${esc(f.confirm||'')}">${esc(f.label)}</button>`).join('')+(c.link?`<button data-go="${esc(c.link)}">Open ${esc({wifi:'Wi‑Fi setup',ip:'IP address',all:'All settings'}[c.link]||c.link)}</button>`:'');
+      html+=`<div class="diag"><span class="ic ${c.status}">${icon[c.status]}</span><div><div class="t">${esc(c.title)}</div><div class="d">${esc(c.detail)}</div></div><div class="acts">${acts}</div></div>`;
+    });
+    if(grp) html+='</div>';
+    $('#diagList').innerHTML=html||'<div class="empty">No checks ran.</div>';
+    const n=r.counts||{}; const bad=(n.fail||0), warn=(n.warn||0);
+    $('#diagSum').innerHTML=`<div class="note ${bad?'bad':warn?'warn':''}">${bad?`<b>${bad} problem${bad>1?'s':''}</b> found`:warn?`No failures, <b>${warn} warning${warn>1?'s':''}</b>`:'<b>Everything looks good.</b>'} · ${n.ok||0} checks passed · run at ${esc(r.time)}${bad||warn?'. Use the buttons next to each item to fix it.':''}</div>`;
+  }catch(e){$('#diagList').innerHTML=`<div class="note bad">${esc(e.message)}</div>`;}
+  finally{b.disabled=false;b.textContent='Run diagnostics';schedule();}
+}
+$('#btnDiag').onclick=runDiag;
+document.addEventListener('click',async e=>{
+  const f=e.target.closest('[data-fix]'); if(!f) return; e.preventDefault();
+  if(!state.connected&&f.dataset.fix!=='reconnect'){toast('Connect to the printer first','bad');return;}
+  if(f.dataset.confirm&&!confirm(f.dataset.confirm)) return;
+  const old=f.textContent; f.disabled=true; f.innerHTML='<span class="spin"></span> Working…';
+  try{
+    const msg=await call('quickFix',{id:f.dataset.fix}); toast(msg,'ok');
+    if(f.dataset.fix==='reboot'||f.dataset.fix==='radio_on'){onDisconnected(); state.reconnect=Date.now(); setPill('busy','Printer restarting…');}
+    else if(f.closest('#diagList')) setTimeout(runDiag,800);
+    else refresh();
+  }catch(err){toast(err.message,'bad');}
+  finally{f.disabled=false;f.textContent=old;}
+});
+
+// ---- saved password + profiles
+$('#btnReveal').onclick=async()=>{
+  if(!state.connected){toast('Connect to the printer first','bad');return;}
+  const b=$('#btnReveal'); b.disabled=true; b.innerHTML='<span class="spin"></span> Reading…';
+  try{
+    const r=await call('revealPSK');
+    if(r.found){
+      $('#wKeep').checked=false; syncForm();
+      $('#wPsk').value=r.password; $('#wPsk').type='text'; const eye=document.querySelector('.eye[data-for="wPsk"]'); if(eye) eye.textContent='Hide';
+      if(r.ssid&&!$('#wSsid').value) $('#wSsid').value=r.ssid;
+      $('#revealHint').innerHTML=`Password for <b>${esc(r.ssid)}</b> is now shown in the box above.`+(r.note?' '+esc(r.note):'');
+      toast('Saved password shown','ok');
+    } else { $('#revealHint').innerHTML=`<span style="color:var(--warn)">${esc(r.note)}</span> Type the password once and use <b>Save profile to file</b> to reuse it on other printers.`; }
+  }catch(e){toast(e.message,'bad');}
+  finally{b.disabled=false;b.textContent='Show the password saved in the printer';}
+};
+function formProfile(){return {type:'rp4-wifi-profile',version:1,saved:new Date().toISOString(),
+  ssid:$('#wSsid').value.trim(),hidden:$('#wHidden').checked,band:$('#wBand').value,powerMode:$('#wPower').value,radio:$('#wRadio').value,
+  security:$('#wSec').value,association:$('#wAssoc').value,password:$('#wKeep').checked?'':$('#wPsk').value,wepKey:$('#wWep').value.trim()};}
+$('#btnProfSave').onclick=()=>{
+  const p=formProfile(); if(!p.ssid){toast('Fill in or load the Wi‑Fi settings first','bad');return;}
+  if(p.security==='Pre-Shared Key'&&!p.password&&!confirm('No Wi‑Fi password is in the form, so the profile will not contain one. Save anyway?')) return;
+  const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(p.ssid.replace(/[^\w.-]+/g,'_')||'wifi')+'.rp4wifi'; a.click();
+  toast('Profile saved to your Downloads folder. It contains the Wi‑Fi password in plain text – keep it safe.','ok');
+};
+$('#btnProfLoad').onclick=()=>$('#profFile').click();
+$('#profFile').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const p=JSON.parse(await f.text()); if(p.type!=='rp4-wifi-profile') throw new Error('Not an RP4 Wi‑Fi profile file');
+    $('#wSsid').value=p.ssid||''; $('#wHidden').checked=!!p.hidden;
+    if(p.band) setSel('#wBand',p.band); else $('#wBand').value='';
+    if(p.powerMode) setSel('#wPower',p.powerMode); else $('#wPower').value='';
+    if(p.radio!==undefined) $('#wRadio').value=p.radio;
+    $('#wSec').value=p.security||'Pre-Shared Key'; syncForm(); if(p.association) setSel('#wAssoc',p.association);
+    $('#wKeep').checked=!p.password; syncForm(); $('#wPsk').value=p.password||''; $('#wWep').value=p.wepKey||'';
+    $('#wifiNote').className='note'; $('#wifiNote').innerHTML=`Loaded profile <b>${esc(f.name)}</b> for network <b>${esc(p.ssid)}</b>. Check the settings, then press <b>Apply to printer</b>.`;
+    toast('Profile loaded – press Apply to printer','ok');
+  }catch(err){toast(err.message,'bad');}
+  e.target.value='';
+};
+
+// ---- all settings
+function drawAll(){
+  const f=$('#flt').value.toLowerCase(); const rows=state.dump.filter(r=>!f||r.line.toLowerCase().includes(f));
+  $('#allTbl').innerHTML=rows.length?rows.map((r,i)=>`<tr class="${r.readOnly?'':'click'}" data-i="${state.dump.indexOf(r)}"><td class="path">${r.readOnly?'<span title="Read-only" style="opacity:.6">🔒 </span>':''}${esc(r.path)}</td><td class="val">${esc(r.value)}</td></tr>`).join(''):'<tr><td colspan="2"><div class="empty">Nothing to show.</div></td></tr>';
+  $$('#allTbl tr.click').forEach(tr=>tr.onclick=()=>openEdit(state.dump[+tr.dataset.i]));
+  $('#dumpInfo').textContent=state.dump.length?`${rows.length} of ${state.dump.length} settings`:'';
+}
+$('#flt').oninput=drawAll;
+$('#btnDump').onclick=async()=>{
+  if(!state.connected){toast('Connect to the printer first','bad');return;}
+  $('#btnDump').disabled=true; $('#dumpInfo').innerHTML='<span class="spin"></span> Reading…';
+  try{state.dump=await call('dump',{section:$('#secSel').value})||[];drawAll();}catch(e){toast(e.message,'bad');$('#dumpInfo').textContent='';}
+  finally{$('#btnDump').disabled=false;}
+};
+$('#btnExport').onclick=()=>{
+  if(!state.dump.length){toast('Read the settings first','bad');return;}
+  const blob=new Blob([state.dump.map(r=>r.line).join('\r\n')+'\r\n'],{type:'text/plain'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rp4-settings-'+new Date().toISOString().slice(0,10)+'.txt';a.click();
+};
+let editing=null;
+function openEdit(r){editing=r;$('#edPath').textContent=r.path;$('#edCur').textContent=r.value||'(empty)';$('#edVal').value=r.value;$('#editModal').classList.add('show');setTimeout(()=>$('#edVal').focus(),50);}
+$('#edCancel').onclick=()=>$('#editModal').classList.remove('show');
+$('#edSave').onclick=async()=>{
+  const v=$('#edVal').value; $('#edSave').disabled=true;
+  try{
+    if($('#edLogin').checked) await call('login',{user:$('#wUser').value,password:$('#wAdminPass').value});
+    const got=await call('set',{node:editing.path,value:v});
+    editing.value=got; editing.line=editing.path+','+got; drawAll();
+    toast(got===v?'Saved. Printer now reports: '+got:'Sent. Printer reports: '+(got||'(empty)'),got===v?'ok':'bad');
+    $('#editModal').classList.remove('show');
+  }catch(e){toast(e.message,'bad');}finally{$('#edSave').disabled=false;}
+};
+
+// ---- console
+const term=$('#term'); const hist=[]; let hi=0;
+function tprint(cls,text){const s=document.createElement('span');s.className=cls;s.textContent=text;term.append(s);term.scrollTop=term.scrollHeight;}
+async function send(text,wait){
+  if(!state.connected){toast('Connect to the printer first','bad');return;}
+  tprint('o','\n» '+text+'\n');
+  try{const r=await call('raw',{text,mode:$('#cMode').value,wait:String(wait||$('#cWait').value)});tprint(r?'i':'n',r?r.replace(/\r/g,''):'(no reply)\n');}
+  catch(e){tprint('e',e.message+'\n');}
+}
+$('#cSend').onclick=()=>{const t=$('#cIn').value;if(!t)return;hist.push(t);hi=hist.length;$('#cIn').value='';send(t);};
+$('#cIn').onkeydown=e=>{if(e.key==='Enter')$('#cSend').click();else if(e.key==='ArrowUp'&&hi>0){hi--;$('#cIn').value=hist[hi];e.preventDefault();}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);$('#cIn').value=hist[hi]||'';}};
+$$('.quick button').forEach(b=>b.onclick=()=>{ $('#cMode').value='fp'; send(b.dataset.q,b.dataset.w);});
+
+// ---- log
+const logView=$('#logView');
+function addLog(e){ if(!$('#logIO').checked&&(e.dir==='in'||e.dir==='out'))return;
+  const d=document.createElement('div');d.className='ln';d.innerHTML=`<span class="t">${esc(e.t)}</span><span class="d ${esc(e.dir)}">${esc(e.dir.toUpperCase())}</span><span>${esc(e.text.replace(/\r/g,''))}</span>`;
+  const atBottom=logView.scrollTop+logView.clientHeight>=logView.scrollHeight-20; logView.append(d); while(logView.childNodes.length>1500)logView.firstChild.remove(); if(atBottom)logView.scrollTop=logView.scrollHeight;}
+window.__evt=(ev,p)=>{if(ev==='log')addLog(p); else if(ev==='force')forceEvt(p);};
+$('#btnLogClear').onclick=()=>logView.innerHTML='';
+
+// ---- start
+(async()=>{
+  try{$('#footVer').textContent='v'+await window.appVersion();}catch{}
+  try{const p=await call('logPath');$('#logPath').textContent='Saved to '+p+' (passwords are masked).';}catch{}
+  try{(await call('logHistory')).forEach(addLog);}catch{}
+  await scan();
+  const hw=state.devices.find(d=>d.kind==='usbprint'&&d.honeywell);
+  if(hw){$('#devSel').value=hw.path; connect();}
+  setInterval(()=>{ if(state.connected&&!state.busy) loadBattery(); },60000);
+  setInterval(async()=>{ if(state.connected)return; await scan();
+    const waitRestart=state.reconnect&&Date.now()-state.reconnect<25000;
+    if(!state.userOff&&!waitRestart&&!state.connecting&&!state.forcing&&!(state.lastForceFail&&Date.now()-state.lastForceFail<30000)){const hw=state.devices.find(d=>d.kind==='usbprint'&&d.honeywell); if(hw){state.reconnect=0;$('#devSel').value=hw.path; setTimeout(connect,2500);}} },5000);
+})();
+</script>
+</body>
+</html>

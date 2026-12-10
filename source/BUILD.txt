@@ -1,0 +1,41 @@
+RP4 Configurator - source code
+==============================
+Language: Go 1.24+, Windows GUI via WebView2 (github.com/jchv/go-webview2, pure Go, no CGO).
+
+Build (from this folder, on Windows or cross-compiling from Linux/macOS):
+  go mod edit -dropreplace github.com/jchv/go-webview2 -dropreplace github.com/jchv/go-winloader -dropreplace golang.org/x/sys
+  go get github.com/jchv/go-webview2@latest golang.org/x/sys@v0.30.0
+  set GOOS=windows & set GOARCH=amd64 & set CGO_ENABLED=0
+  go build -trimpath -ldflags "-s -w -H windowsgui" -o RP4Configurator.exe .
+
+rsrc_windows_amd64.syso holds the icon, DPI manifest and version info and is linked automatically.
+
+How it talks to the printer
+- Opens the USB printer-class interface (usbprint, GUID 28d78fad-5a12-11d1-ae5b-0000f803a8c2) of the Honeywell device (VID 0C2E).
+- Sends Fingerprint statements. Replies come back on the USB IN pipe: the app opens channel #9 on "usb1:" and pins
+  standard OUT to USB with SETSTDIO 6 (restored to auto-hunt, SETSTDIO 100, on disconnect).
+- Settings: SETUP "path,value" / SETUP GET "path",S$ / SETUP WRITE "<section>","usb1:".
+- Wi-Fi tree: "Communications,Wireless 802.11,..."; radio on/off: "System Settings,Manage I/O,Wireless 802.11".
+- Live link data: RUN "<shell command>" (iw dev wlan0 link, ip addr, /sys/class/net/wlan0) after RUN "su -p <pw> itadmin".
+- Log file: %LOCALAPPDATA%\RP4Config\rp4config.log (passwords masked).
+
+v1.1.0
+- Wi-Fi network picker: printer-side scan (iw dev wlan0 scan dump, i.e. networks the printer's own radio has heard)
+  merged with a Windows Native Wi-Fi scan from this PC (catches 5 GHz / out-of-range networks).
+- "Print configuration label": builds a configuration page from live printer data (system, media & printing,
+  wireless, Bluetooth, serial) and prints it with Fingerprint PRPOS/PRTXT/PRINTFEED commands.
+- Only one copy of the program can talk to the printer (leftover background copies are closed).
+- Shell commands run with a 10-second kill watchdog so nothing can freeze the printer's command interpreter.
+
+v1.2.0
+- Command mode shown in the header (Fingerprint / Direct Protocol / Autosense -> active / ZSim / DSim ...).
+  When Fingerprint is silent the app probes ZPL (~HI) and DPL (SOH A) to name the emulation.
+- Command mode can be changed from Diagnostics (SETUP "System Settings,General,Command Language,<mode>" + restart).
+- Battery: smart-battery gauge (SBS 1.1 via /sys/class/power_supply/sbs-*) -> safety rating and replacement verdict.
+  Thresholds: replace < 80 % capacity (Battery University BU-802) or > 500 cycles (Honeywell health LED red band,
+  RP2f/RP4f UG p.42: green 1-400, amber 400-500, red 500-999); retire < 60 % (Samsung INR18650-25R EOL);
+  charge 0-40 °C (RPf datasheet), never < 0 / > 45 °C; use -20..55 °C, > 60 °C unsafe; 2S pack 5.0-8.4 V,
+  > 8.5 V or < 3.0 V unsafe (BU-808a); physical damage -> remove from service (OSHA SHIB 06-20-2019, NFPA).
+- IP address page: atomic IPv4 write + read-back verification, auto-fill mask/gateway from the PC's networks,
+  address-in-use check (ICMP + ARP).
+- Diagnostics page with quick fixes (calibrate media, set clock, restart, reconnect, command mode, Wi-Fi reset).

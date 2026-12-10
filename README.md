@@ -7,6 +7,7 @@
 ![UI](https://img.shields.io/badge/UI-WebView2-5C2D91)
 ![Version](https://img.shields.io/badge/version-1.5.0-brightgreen)
 ![Dependencies](https://img.shields.io/badge/CGO-none-lightgrey)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 
 One self-contained `.exe`. Plug the printer in, open the app, and it finds the printer, talks to it in its native Fingerprint command language, and gives you a point-and-click interface for everything that normally takes a manual, a terminal session and a lot of guessing.
 
@@ -173,6 +174,7 @@ go build -trimpath -ldflags "-s -w -H windowsgui" -o RP4Configurator.exe .
 ```
 RP4Config/
 ├── RP4Configurator.exe        Built Windows binary
+├── LICENSE                    MIT License
 ├── source/
 │   ├── main.go                Window, WebView2 host, RPC bridge
 │   ├── app.go                 Connection state and every UI operation
@@ -205,6 +207,10 @@ RP4Config/
 | **1.1.0** | Merged printer + PC Wi‑Fi network picker, Print configuration label, single-instance guard, 10 s shell watchdog |
 
 ---
+
+## License
+
+Open source under the [MIT License](LICENSE): free to use, copy, modify and distribute, including commercially. Keep the copyright notice and license text with any copies.
 
 ## Disclaimer
 

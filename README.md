@@ -11,6 +11,9 @@
 
 One self-contained `.exe`. Plug the printer in, open the app, and it finds the printer, talks to it in its native Fingerprint command language, and gives you a point-and-click interface for everything that normally takes a manual, a terminal session and a lot of guessing.
 
+> [!WARNING]
+> **Tested, but not yet proven in production.** RP4 Configurator has been tested against a real Honeywell RP4f (203 dpi) over USB, but it has **not** been run in a production environment or across a fleet. Test it on a spare or non-critical printer first, and save a settings dump before changing anything.
+
 ---
 
 ## The problem
@@ -213,5 +216,7 @@ RP4Config/
 Open source under the [MIT License](LICENSE): free to use, copy, modify and distribute, including commercially. Keep the copyright notice and license text with any copies.
 
 ## Disclaimer
+
+**Testing status:** this software has been tested on a real Honeywell RP4f printer over USB, but it has **not been tested in a production environment**. Behavior on other firmware versions, other RP-series models, or in large deployments has not been verified. Use it at your own risk; see the [MIT License](LICENSE) "as is" terms.
 
 Independent tool, not affiliated with or endorsed by Honeywell. "Honeywell", "Fingerprint" and "RP4f" are trademarks of their owners. Changing printer settings can take a printer off its network, so keep a settings dump (**All settings → Dump everything → Save to file**) before making changes in production.
